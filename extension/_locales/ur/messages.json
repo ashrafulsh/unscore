@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore: ویڈیو سے بیک گراؤنڈ میوزک ہٹائیں"
+  },
+  "description": {
+    "message": "یوٹیوب اور ہر سائٹ پر بیک گراؤنڈ میوزک ہٹائیں، آواز برقرار رکھیں۔ مفت، نجی، بغیر اکاؤنٹ۔"
+  },
+  "shortcut": {
+    "message": "اس ٹیب میں Unscore آن یا آف کریں"
+  },
+  "voice": {
+    "message": "آواز"
+  },
+  "removed": {
+    "message": "ہٹائی گئی موسیقی"
+  },
+  "preview": {
+    "message": "اصل سننے کے لیے دبائے رکھیں"
+  },
+  "strength": {
+    "message": "موسیقی ہٹائیں"
+  },
+  "light": {
+    "message": "ہلکا موڈ (کم CPU، کم صفائی)"
+  },
+  "otherTabs": {
+    "message": "دوسرے ٹیبز میں بھی جاری"
+  },
+  "cleanFile": {
+    "message": "فائل صاف کریں"
+  },
+  "private": {
+    "message": "کچھ بھی آپ کے ڈیوائس سے باہر نہیں جاتا"
+  },
+  "untitled": {
+    "message": "بے نام ٹیب"
+  },
+  "always": {
+    "message": "$VALUE$ پر ہمیشہ صاف کریں",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "موسیقی ہٹائی جا رہی ہے"
+  },
+  "stateIdle": {
+    "message": "تیار۔ ویڈیو چلائیں"
+  },
+  "stateOff": {
+    "message": "اس سائٹ پر بند"
+  },
+  "stateNone": {
+    "message": "یہ ٹیب صاف کریں"
+  },
+  "stateUnsupported": {
+    "message": "Unscore اس صفحے پر نہیں چلتا"
+  },
+  "hintBlocked": {
+    "message": "یہ سائٹ آڈیو کو لاک رکھتی ہے۔ ٹیب کی آڈیو سے صاف کرنے کے لیے بٹن دبائیں۔"
+  },
+  "hintReload": {
+    "message": "Unscore اپ ڈیٹ ہو گیا ہے۔ صفحہ دوبارہ لوڈ کرنے کے لیے بٹن دبائیں۔"
+  },
+  "hintWaiting": {
+    "message": "شروع کرنے کے لیے صفحے پر کہیں بھی کلک کریں۔"
+  },
+  "hintPermission": {
+    "message": "اجازت مل گئی۔ شروع کرنے کے لیے Unscore ایک بار پھر کھولیں۔"
+  },
+  "hintFailed": {
+    "message": "یہ کام نہیں ہوا۔ صفحہ دوبارہ لوڈ کریں، ویڈیو چلائیں اور پھر کوشش کریں۔"
+  },
+  "playerOn": {
+    "message": "Unscore آن ہے: موسیقی ہٹا دی گئی"
+  },
+  "playerOff": {
+    "message": "Unscore آف ہے: اصل آواز"
+  },
+  "fileTitle": {
+    "message": "فائل سے موسیقی ہٹائیں"
+  },
+  "fileIntro": {
+    "message": "ویڈیو یا آڈیو فائل کھولیں۔ یہ یہاں بغیر موسیقی چلے گی اور آپ صاف آڈیو محفوظ کر سکتے ہیں۔"
+  },
+  "fileChoose": {
+    "message": "فائل منتخب کریں"
+  },
+  "fileDrop": {
+    "message": "یا یہاں چھوڑیں"
+  },
+  "fileSave": {
+    "message": "صاف آڈیو محفوظ کریں (WAV)"
+  },
+  "fileWorking": {
+    "message": "صفائی جاری: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "ڈاؤن لوڈز میں محفوظ ہو گئی"
+  },
+  "fileCancel": {
+    "message": "منسوخ کریں"
+  },
+  "fileTooLong": {
+    "message": "40 منٹ سے لمبی فائلیں یہاں چل سکتی ہیں، محفوظ نہیں ہو سکتیں۔"
+  },
+  "fileUnreadable": {
+    "message": "آپ کا براؤزر یہ فائل نہیں چلا سکتا۔ MP4، WebM، MP3، M4A یا WAV آزمائیں۔"
+  },
+  "filePlayHint": {
+    "message": "بغیر موسیقی سننے کے لیے پلے دبائیں۔"
+  }
+}

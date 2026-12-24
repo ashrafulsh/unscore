@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore: Hapus Musik Latar, Suara Tetap Ada"
+  },
+  "description": {
+    "message": "Penghapus musik latar untuk YouTube dan situs apa pun. Musik hilang langsung, suara tetap ada. Gratis, privat, tanpa akun."
+  },
+  "shortcut": {
+    "message": "Nyalakan atau matikan Unscore di tab ini"
+  },
+  "voice": {
+    "message": "Suara"
+  },
+  "removed": {
+    "message": "Musik dihapus"
+  },
+  "preview": {
+    "message": "Tahan untuk mendengar aslinya"
+  },
+  "strength": {
+    "message": "Hapus musik"
+  },
+  "light": {
+    "message": "Mode ringan (CPU lebih hemat, hasil lebih rendah)"
+  },
+  "otherTabs": {
+    "message": "Juga aktif di tab lain"
+  },
+  "cleanFile": {
+    "message": "Bersihkan file"
+  },
+  "private": {
+    "message": "Tidak ada yang keluar dari perangkat Anda"
+  },
+  "untitled": {
+    "message": "Tab tanpa judul"
+  },
+  "always": {
+    "message": "Selalu bersihkan di $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "Menghapus musik"
+  },
+  "stateIdle": {
+    "message": "Siap. Putar videonya"
+  },
+  "stateOff": {
+    "message": "Mati di situs ini"
+  },
+  "stateNone": {
+    "message": "Bersihkan tab ini"
+  },
+  "stateUnsupported": {
+    "message": "Unscore tidak bisa berjalan di halaman ini"
+  },
+  "hintBlocked": {
+    "message": "Situs ini mengunci audionya. Tekan tombol untuk membersihkannya lewat audio tab."
+  },
+  "hintReload": {
+    "message": "Unscore telah diperbarui. Tekan tombol untuk memuat ulang halaman."
+  },
+  "hintWaiting": {
+    "message": "Klik di mana saja pada halaman untuk mulai."
+  },
+  "hintPermission": {
+    "message": "Diizinkan. Buka Unscore sekali lagi untuk mulai membersihkan tab ini."
+  },
+  "hintFailed": {
+    "message": "Tidak berhasil. Muat ulang halaman, putar videonya, lalu coba lagi."
+  },
+  "playerOn": {
+    "message": "Unscore aktif: musik dihapus"
+  },
+  "playerOff": {
+    "message": "Unscore mati: suara asli"
+  },
+  "fileTitle": {
+    "message": "Hapus musik dari file"
+  },
+  "fileIntro": {
+    "message": "Buka file video atau audio. File diputar di sini tanpa musik, dan audio bersihnya bisa disimpan."
+  },
+  "fileChoose": {
+    "message": "Pilih file"
+  },
+  "fileDrop": {
+    "message": "atau letakkan di sini"
+  },
+  "fileSave": {
+    "message": "Simpan audio bersih (WAV)"
+  },
+  "fileWorking": {
+    "message": "Membersihkan: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "Tersimpan di folder unduhan"
+  },
+  "fileCancel": {
+    "message": "Batal"
+  },
+  "fileTooLong": {
+    "message": "File lebih dari 40 menit bisa diputar di sini, tetapi tidak bisa disimpan."
+  },
+  "fileUnreadable": {
+    "message": "Browser Anda tidak bisa memutar file ini. Coba MP4, WebM, MP3, M4A, atau WAV."
+  },
+  "filePlayHint": {
+    "message": "Tekan putar untuk mendengarnya tanpa musik."
+  }
+}

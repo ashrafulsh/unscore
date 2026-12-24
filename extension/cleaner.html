@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unscore</title>
+<link rel="icon" href="icons/logo.svg">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="cleaner.css">
+</head>
+<body>
+<main id="cleaner">
+  <h1 data-i18n="fileTitle">Remove music from a file</h1>
+  <p data-i18n="fileIntro">Open a video or audio file. It plays here without the music, and you can save the clean audio.</p>
+  <label id="drop">
+    <input id="pick" type="file" accept="audio/*,video/*">
+    <strong data-i18n="fileChoose">Choose a file</strong>
+    <span data-i18n="fileDrop">or drop it here</span>
+  </label>
+  <section id="player" hidden>
+    <h2 id="file-name"></h2>
+    <video id="media" controls></video>
+    <p data-i18n="filePlayHint">Press play to hear it without the music.</p>
+    <label class="slider"><span><span data-i18n="strength">Remove music</span> <output id="amount">100%</output></span>
+      <input id="strength" type="range" min="0" max="100" step="5" value="100"></label>
+    <div class="actions">
+      <button id="preview" type="button" data-i18n="preview">Hold to hear the original</button>
+      <button id="save" type="button" class="primary" data-i18n="fileSave">Save clean audio (WAV)</button>
+      <button id="cancel" type="button" data-i18n="fileCancel" hidden>Cancel</button>
+    </div>
+    <progress id="progress" max="1" value="0" hidden></progress>
+  </section>
+  <p id="message" role="status"></p>
+</main>
+<script src="cleaner-node.js"></script>
+<script type="module" src="cleaner.js"></script>
+</body>
+</html>

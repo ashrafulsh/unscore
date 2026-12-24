@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore: वीडियो से बैकग्राउंड म्यूज़िक हटाएं"
+  },
+  "description": {
+    "message": "YouTube और हर साइट पर बैकग्राउंड म्यूज़िक हटाएं, आवाज़ रखें। लाइव, मुफ़्त, निजी, बिना अकाउंट।"
+  },
+  "shortcut": {
+    "message": "इस टैब में Unscore चालू या बंद करें"
+  },
+  "voice": {
+    "message": "आवाज़"
+  },
+  "removed": {
+    "message": "हटाया गया संगीत"
+  },
+  "preview": {
+    "message": "असली आवाज़ सुनने के लिए दबाए रखें"
+  },
+  "strength": {
+    "message": "संगीत हटाएं"
+  },
+  "light": {
+    "message": "हल्का मोड (कम CPU, कम सफ़ाई)"
+  },
+  "otherTabs": {
+    "message": "दूसरे टैब में भी चालू"
+  },
+  "cleanFile": {
+    "message": "फ़ाइल साफ़ करें"
+  },
+  "private": {
+    "message": "कुछ भी आपके डिवाइस से बाहर नहीं जाता"
+  },
+  "untitled": {
+    "message": "बिना नाम का टैब"
+  },
+  "always": {
+    "message": "$VALUE$ पर हमेशा साफ़ करें",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "संगीत हटाया जा रहा है"
+  },
+  "stateIdle": {
+    "message": "तैयार। वीडियो चलाएं"
+  },
+  "stateOff": {
+    "message": "इस साइट पर बंद"
+  },
+  "stateNone": {
+    "message": "यह टैब साफ़ करें"
+  },
+  "stateUnsupported": {
+    "message": "Unscore इस पेज पर नहीं चल सकता"
+  },
+  "hintBlocked": {
+    "message": "यह साइट अपना ऑडियो लॉक रखती है। टैब के ऑडियो से साफ़ करने के लिए बटन दबाएं।"
+  },
+  "hintReload": {
+    "message": "Unscore अपडेट हो गया है। पेज रीलोड करने के लिए बटन दबाएं।"
+  },
+  "hintWaiting": {
+    "message": "शुरू करने के लिए पेज पर कहीं भी क्लिक करें।"
+  },
+  "hintPermission": {
+    "message": "अनुमति मिल गई। शुरू करने के लिए Unscore एक बार फिर खोलें।"
+  },
+  "hintFailed": {
+    "message": "काम नहीं हुआ। पेज रीलोड करें, वीडियो चलाएं और फिर कोशिश करें।"
+  },
+  "playerOn": {
+    "message": "Unscore चालू: संगीत हटाया गया"
+  },
+  "playerOff": {
+    "message": "Unscore बंद: असली आवाज़"
+  },
+  "fileTitle": {
+    "message": "फ़ाइल से संगीत हटाएं"
+  },
+  "fileIntro": {
+    "message": "वीडियो या ऑडियो फ़ाइल खोलें। यह यहीं बिना संगीत के चलेगी, और आप साफ़ ऑडियो सेव कर सकते हैं।"
+  },
+  "fileChoose": {
+    "message": "फ़ाइल चुनें"
+  },
+  "fileDrop": {
+    "message": "या यहां छोड़ें"
+  },
+  "fileSave": {
+    "message": "साफ़ ऑडियो सेव करें (WAV)"
+  },
+  "fileWorking": {
+    "message": "साफ़ हो रहा है: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "डाउनलोड में सेव हो गया"
+  },
+  "fileCancel": {
+    "message": "रद्द करें"
+  },
+  "fileTooLong": {
+    "message": "40 मिनट से लंबी फ़ाइलें यहां चल सकती हैं, पर सेव नहीं हो सकतीं।"
+  },
+  "fileUnreadable": {
+    "message": "आपका ब्राउज़र यह फ़ाइल नहीं चला सकता। MP4, WebM, MP3, M4A या WAV आज़माएं।"
+  },
+  "filePlayHint": {
+    "message": "बिना संगीत के सुनने के लिए प्ले दबाएं।"
+  }
+}

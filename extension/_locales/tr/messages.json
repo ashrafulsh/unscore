@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore: Arka Plan Müziğini Kaldır, Sesi Koru"
+  },
+  "description": {
+    "message": "YouTube ve her site için arka plan müziği kaldırıcı. Müziği canlı siler, konuşmayı korur. Ücretsiz, gizli, hesapsız."
+  },
+  "shortcut": {
+    "message": "Bu sekmede Unscore'u aç veya kapat"
+  },
+  "voice": {
+    "message": "Ses"
+  },
+  "removed": {
+    "message": "Kaldırılan müzik"
+  },
+  "preview": {
+    "message": "Orijinali duymak için basılı tut"
+  },
+  "strength": {
+    "message": "Müziği kaldır"
+  },
+  "light": {
+    "message": "Hafif mod (daha az CPU, daha az temizlik)"
+  },
+  "otherTabs": {
+    "message": "Diğer sekmelerde de çalışıyor"
+  },
+  "cleanFile": {
+    "message": "Dosya temizle"
+  },
+  "private": {
+    "message": "Hiçbir şey cihazından çıkmaz"
+  },
+  "untitled": {
+    "message": "Adsız sekme"
+  },
+  "always": {
+    "message": "$VALUE$ sitesinde her zaman temizle",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "Müzik kaldırılıyor"
+  },
+  "stateIdle": {
+    "message": "Hazır. Videoyu oynat"
+  },
+  "stateOff": {
+    "message": "Bu sitede kapalı"
+  },
+  "stateNone": {
+    "message": "Bu sekmeyi temizle"
+  },
+  "stateUnsupported": {
+    "message": "Unscore bu sayfada çalışamaz"
+  },
+  "hintBlocked": {
+    "message": "Bu site sesini kilitliyor. Sekme sesiyle temizlemek için düğmeye bas."
+  },
+  "hintReload": {
+    "message": "Unscore güncellendi. Sayfayı yenilemek için düğmeye bas."
+  },
+  "hintWaiting": {
+    "message": "Başlamak için sayfada herhangi bir yere tıkla."
+  },
+  "hintPermission": {
+    "message": "İzin verildi. Bu sekmeyi temizlemek için Unscore'u bir kez daha aç."
+  },
+  "hintFailed": {
+    "message": "İşe yaramadı. Sayfayı yenile, videoyu oynat ve tekrar dene."
+  },
+  "playerOn": {
+    "message": "Unscore açık: müzik kaldırıldı"
+  },
+  "playerOff": {
+    "message": "Unscore kapalı: orijinal ses"
+  },
+  "fileTitle": {
+    "message": "Dosyadan müziği kaldır"
+  },
+  "fileIntro": {
+    "message": "Bir video veya ses dosyası aç. Burada müziksiz çalar, temiz sesi kaydedebilirsin."
+  },
+  "fileChoose": {
+    "message": "Dosya seç"
+  },
+  "fileDrop": {
+    "message": "veya buraya bırak"
+  },
+  "fileSave": {
+    "message": "Temiz sesi kaydet (WAV)"
+  },
+  "fileWorking": {
+    "message": "Temizleniyor: %$VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "İndirilenlere kaydedildi"
+  },
+  "fileCancel": {
+    "message": "İptal"
+  },
+  "fileTooLong": {
+    "message": "40 dakikadan uzun dosyalar burada çalınabilir ama kaydedilemez."
+  },
+  "fileUnreadable": {
+    "message": "Tarayıcın bu dosyayı oynatamıyor. MP4, WebM, MP3, M4A veya WAV dene."
+  },
+  "filePlayHint": {
+    "message": "Müziksiz dinlemek için oynata bas."
+  }
+}

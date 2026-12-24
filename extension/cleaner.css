@@ -1,0 +1,22 @@
+#cleaner { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; display: grid; gap: 18px; }
+#cleaner h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.1; letter-spacing: -0.02em; }
+#cleaner > p { color: var(--soft); max-width: 60ch; }
+#drop {
+  display: grid; place-content: center; justify-items: center; gap: 4px; min-height: 190px; cursor: pointer;
+  background: var(--sheet); border: 2px dashed var(--line); border-radius: 18px; text-align: center; padding: 20px;
+}
+#drop:hover, #drop.over, #drop:focus-within { border-color: var(--blue); }
+#drop input { position: absolute; opacity: 0; pointer-events: none; }
+#drop strong { color: var(--blue); font-size: 20px; }
+#drop span { color: var(--soft); }
+#player { display: grid; gap: 14px; }
+#player h2 { font-size: 16px; overflow-wrap: anywhere; }
+#media { width: 100%; max-height: 60vh; min-height: 54px; border-radius: 14px; background: #0c0f1f; }
+.slider { display: grid; gap: 4px; }
+.slider > span { display: flex; justify-content: space-between; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions button { border: 1.5px solid var(--line); background: var(--sheet); color: var(--ink); border-radius: 11px; padding: 11px 18px; cursor: pointer; user-select: none; }
+.actions button.primary { background: var(--blue); border-color: var(--blue); color: var(--on-blue); font-weight: 650; }
+.actions button:disabled { opacity: 0.6; cursor: default; }
+progress { width: 100%; height: 10px; accent-color: var(--blue); }
+#message { min-height: 1.5em; color: var(--ink); }

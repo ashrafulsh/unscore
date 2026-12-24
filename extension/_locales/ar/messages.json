@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore: إزالة الموسيقى من الفيديو مع إبقاء الصوت"
+  },
+  "description": {
+    "message": "إزالة الموسيقى الخلفية من يوتيوب وأي موقع مباشرة مع إبقاء الكلام. مجاني وخاص وبدون حساب."
+  },
+  "shortcut": {
+    "message": "تشغيل أو إيقاف Unscore في هذا التبويب"
+  },
+  "voice": {
+    "message": "الصوت"
+  },
+  "removed": {
+    "message": "الموسيقى المحذوفة"
+  },
+  "preview": {
+    "message": "اضغط مطولًا لسماع الأصل"
+  },
+  "strength": {
+    "message": "إزالة الموسيقى"
+  },
+  "light": {
+    "message": "الوضع الخفيف (معالج أقل، إزالة أقل)"
+  },
+  "otherTabs": {
+    "message": "يعمل أيضًا في تبويبات أخرى"
+  },
+  "cleanFile": {
+    "message": "تنظيف ملف"
+  },
+  "private": {
+    "message": "لا شيء يغادر جهازك"
+  },
+  "untitled": {
+    "message": "تبويب بلا عنوان"
+  },
+  "always": {
+    "message": "التنظيف دائمًا على $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "جارٍ حذف الموسيقى"
+  },
+  "stateIdle": {
+    "message": "جاهز. شغّل الفيديو"
+  },
+  "stateOff": {
+    "message": "متوقف على هذا الموقع"
+  },
+  "stateNone": {
+    "message": "نظّف هذا التبويب"
+  },
+  "stateUnsupported": {
+    "message": "لا يعمل Unscore في هذه الصفحة"
+  },
+  "hintBlocked": {
+    "message": "هذا الموقع يقفل الصوت. اضغط الزر لتنظيفه عبر صوت التبويب."
+  },
+  "hintReload": {
+    "message": "تم تحديث Unscore. اضغط الزر لإعادة تحميل الصفحة."
+  },
+  "hintWaiting": {
+    "message": "انقر في أي مكان في الصفحة لبدء التنظيف."
+  },
+  "hintPermission": {
+    "message": "تم السماح. افتح Unscore مرة أخرى لبدء تنظيف هذا التبويب."
+  },
+  "hintFailed": {
+    "message": "لم ينجح ذلك. أعد تحميل الصفحة وشغّل الفيديو ثم حاول مجددًا."
+  },
+  "playerOn": {
+    "message": "Unscore يعمل: الموسيقى محذوفة"
+  },
+  "playerOff": {
+    "message": "Unscore متوقف: الصوت الأصلي"
+  },
+  "fileTitle": {
+    "message": "إزالة الموسيقى من ملف"
+  },
+  "fileIntro": {
+    "message": "افتح ملف فيديو أو صوت. سيعمل هنا بدون موسيقى، ويمكنك حفظ الصوت النظيف."
+  },
+  "fileChoose": {
+    "message": "اختر ملفًا"
+  },
+  "fileDrop": {
+    "message": "أو أفلته هنا"
+  },
+  "fileSave": {
+    "message": "حفظ الصوت النظيف (WAV)"
+  },
+  "fileWorking": {
+    "message": "جارٍ التنظيف: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "تم الحفظ في التنزيلات"
+  },
+  "fileCancel": {
+    "message": "إلغاء"
+  },
+  "fileTooLong": {
+    "message": "الملفات الأطول من 40 دقيقة تعمل هنا، لكن لا يمكن حفظها."
+  },
+  "fileUnreadable": {
+    "message": "لا يستطيع متصفحك تشغيل هذا الملف. جرّب MP4 أو WebM أو MP3 أو M4A أو WAV."
+  },
+  "filePlayHint": {
+    "message": "اضغط تشغيل لسماعه بدون موسيقى."
+  }
+}

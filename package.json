@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs && node tests/browser.mjs && node tests/site.mjs",
+    "site": "python3 site/build.py",
+    "package": "bash tools/package.sh"
+  },
+  "devDependencies": { "playwright-core": "^1.55.0" }
+}

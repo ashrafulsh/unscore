@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "short_name": "Unscore",
+  "version": "1.0.0",
+  "description": "__MSG_description__",
+  "default_locale": "en",
+  "minimum_chrome_version": "116",
+  "homepage_url": "https://ashrafulsh.github.io/unscore/",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "activeTab", "scripting", "offscreen"],
+  "optional_permissions": ["tabCapture"],
+  "host_permissions": ["https://*.youtube.com/*", "https://*.youtube-nocookie.com/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://*.youtube.com/*", "https://*.youtube-nocookie.com/*"],
+      "js": ["settings.js", "cleaner-node.js", "content.js"],
+      "css": ["content.css"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle": {
+      "suggested_key": { "default": "Alt+Shift+U" },
+      "description": "__MSG_shortcut__"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["worklet.js", "engine/t.wasm", "engine/s.wasm", "icons/player-on.svg", "icons/player-off.svg"],
+      "matches": ["https://*/*", "http://*/*"]
+    }
+  ]
+}

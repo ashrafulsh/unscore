@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore: Remove Background Music, Keep Voice"
+  },
+  "description": {
+    "message": "Background music remover for YouTube and any site. Mutes music live and keeps the voice. Free, private, no account."
+  },
+  "shortcut": {
+    "message": "Turn Unscore on or off for this tab"
+  },
+  "voice": {
+    "message": "Voice"
+  },
+  "removed": {
+    "message": "Music removed"
+  },
+  "preview": {
+    "message": "Hold to hear the original"
+  },
+  "strength": {
+    "message": "Remove music"
+  },
+  "light": {
+    "message": "Light mode (uses less CPU, removes less)"
+  },
+  "otherTabs": {
+    "message": "Also cleaning in other tabs"
+  },
+  "cleanFile": {
+    "message": "Clean a file"
+  },
+  "private": {
+    "message": "Nothing leaves your device"
+  },
+  "untitled": {
+    "message": "Untitled tab"
+  },
+  "always": {
+    "message": "Always clean on $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "Removing music"
+  },
+  "stateIdle": {
+    "message": "Ready. Press play"
+  },
+  "stateOff": {
+    "message": "Off on this site"
+  },
+  "stateNone": {
+    "message": "Clean this tab"
+  },
+  "stateUnsupported": {
+    "message": "Unscore can't run on this page"
+  },
+  "hintBlocked": {
+    "message": "This site locks its audio. Press the button to clean it with tab audio instead."
+  },
+  "hintReload": {
+    "message": "Unscore was updated. Press the button to reload this page."
+  },
+  "hintWaiting": {
+    "message": "Click anywhere on the page to start cleaning."
+  },
+  "hintPermission": {
+    "message": "Allowed. Open Unscore once more to start cleaning this tab."
+  },
+  "hintFailed": {
+    "message": "That didn't work. Reload the page, play the video, then try again."
+  },
+  "playerOn": {
+    "message": "Unscore is on: music removed"
+  },
+  "playerOff": {
+    "message": "Unscore is off: original sound"
+  },
+  "fileTitle": {
+    "message": "Remove music from a file"
+  },
+  "fileIntro": {
+    "message": "Open a video or audio file. It plays here without the music, and you can save the clean audio."
+  },
+  "fileChoose": {
+    "message": "Choose a file"
+  },
+  "fileDrop": {
+    "message": "or drop it here"
+  },
+  "fileSave": {
+    "message": "Save clean audio (WAV)"
+  },
+  "fileWorking": {
+    "message": "Cleaning: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "Saved to your downloads"
+  },
+  "fileCancel": {
+    "message": "Cancel"
+  },
+  "fileTooLong": {
+    "message": "Files longer than 40 minutes can be played here, but not saved."
+  },
+  "fileUnreadable": {
+    "message": "Your browser can't play this file. Try MP4, WebM, MP3, M4A or WAV."
+  },
+  "filePlayHint": {
+    "message": "Press play to hear it without the music."
+  }
+}

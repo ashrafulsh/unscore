@@ -1,0 +1,9 @@
+.unscore-button .unscore-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("chrome-extension://__MSG_@@extension_id__/icons/player-off.svg") center / 28px no-repeat;
+}
+.unscore-button[aria-pressed="true"] .unscore-icon {
+  background-image: url("chrome-extension://__MSG_@@extension_id__/icons/player-on.svg");
+}

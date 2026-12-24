@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore: ভিডিও থেকে ব্যাকগ্রাউন্ড মিউজিক রিমুভ করুন"
+  },
+  "description": {
+    "message": "YouTube ও যেকোনো সাইটে ব্যাকগ্রাউন্ড মিউজিক বন্ধ করে, কথা রাখে। সরাসরি, ফ্রি, ব্যক্তিগত, অ্যাকাউন্ট ছাড়া।"
+  },
+  "shortcut": {
+    "message": "এই ট্যাবে Unscore চালু বা বন্ধ করুন"
+  },
+  "voice": {
+    "message": "কণ্ঠ"
+  },
+  "removed": {
+    "message": "মিউজিক বাদ গেছে"
+  },
+  "preview": {
+    "message": "আসল শব্দ শুনতে চেপে ধরুন"
+  },
+  "strength": {
+    "message": "মিউজিক কমান"
+  },
+  "light": {
+    "message": "হালকা মোড (CPU কম লাগে, মিউজিক কম কাটে)"
+  },
+  "otherTabs": {
+    "message": "অন্য যেসব ট্যাবে চলছে"
+  },
+  "cleanFile": {
+    "message": "ফাইল পরিষ্কার করুন"
+  },
+  "private": {
+    "message": "কিছুই আপনার ডিভাইসের বাইরে যায় না"
+  },
+  "untitled": {
+    "message": "নামহীন ট্যাব"
+  },
+  "always": {
+    "message": "$VALUE$-এ সবসময় চালু রাখুন",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "মিউজিক বাদ দেওয়া হচ্ছে"
+  },
+  "stateIdle": {
+    "message": "প্রস্তুত। ভিডিও চালান"
+  },
+  "stateOff": {
+    "message": "এই সাইটে বন্ধ"
+  },
+  "stateNone": {
+    "message": "এই ট্যাব পরিষ্কার করুন"
+  },
+  "stateUnsupported": {
+    "message": "এই পেজে Unscore চলে না"
+  },
+  "hintBlocked": {
+    "message": "এই সাইট অডিও আটকে রাখে। ট্যাবের অডিও দিয়ে পরিষ্কার করতে বোতামটি চাপুন।"
+  },
+  "hintReload": {
+    "message": "Unscore আপডেট হয়েছে। পেজটি রিলোড করতে বোতামটি চাপুন।"
+  },
+  "hintWaiting": {
+    "message": "শুরু করতে পেজের যেকোনো জায়গায় ক্লিক করুন।"
+  },
+  "hintPermission": {
+    "message": "অনুমতি পাওয়া গেছে। শুরু করতে Unscore আরেকবার খুলুন।"
+  },
+  "hintFailed": {
+    "message": "কাজ হয়নি। পেজ রিলোড করে ভিডিও চালিয়ে আবার চেষ্টা করুন।"
+  },
+  "playerOn": {
+    "message": "Unscore চালু: মিউজিক বাদ"
+  },
+  "playerOff": {
+    "message": "Unscore বন্ধ: আসল শব্দ"
+  },
+  "fileTitle": {
+    "message": "ফাইল থেকে মিউজিক বাদ দিন"
+  },
+  "fileIntro": {
+    "message": "ভিডিও বা অডিও ফাইল খুলুন। এখানেই মিউজিক ছাড়া চলবে, পরিষ্কার অডিও সেভও করতে পারবেন।"
+  },
+  "fileChoose": {
+    "message": "ফাইল বেছে নিন"
+  },
+  "fileDrop": {
+    "message": "অথবা এখানে ছেড়ে দিন"
+  },
+  "fileSave": {
+    "message": "পরিষ্কার অডিও সেভ করুন (WAV)"
+  },
+  "fileWorking": {
+    "message": "পরিষ্কার হচ্ছে: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "ডাউনলোডে সেভ হয়েছে"
+  },
+  "fileCancel": {
+    "message": "বাতিল"
+  },
+  "fileTooLong": {
+    "message": "৪০ মিনিটের বড় ফাইল এখানে চালানো যায়, তবে সেভ করা যায় না।"
+  },
+  "fileUnreadable": {
+    "message": "ব্রাউজার এই ফাইল চালাতে পারছে না। MP4, WebM, MP3, M4A বা WAV দিয়ে দেখুন।"
+  },
+  "filePlayHint": {
+    "message": "মিউজিক ছাড়া শুনতে প্লে চাপুন।"
+  }
+}
