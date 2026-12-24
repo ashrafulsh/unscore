@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove Background Music from Video Online, Free | Unscore</title>
+<meta name="description" content="Remove background music from a video or audio file online and keep the voice. Free, no upload, no sign-up: the file is cleaned inside your browser.">
+<link rel="canonical" href="https://ashrafulsh.github.io/unscore/remove-music-from-video/"><meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unscore">
+<meta property="og:title" content="Remove Background Music from Video Online, Free | Unscore">
+<meta property="og:description" content="Remove background music from a video or audio file online and keep the voice. Free, no upload, no sign-up: the file is cleaned inside your browser.">
+<meta property="og:url" content="https://ashrafulsh.github.io/unscore/remove-music-from-video/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://ashrafulsh.github.io/unscore/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An eraser wiping music notes off a stave while the voice underneath stays">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f5bff">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<link rel="preload" href="../fonts/unscore-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../app/ui.css">
+<link rel="stylesheet" href="../app/cleaner.css">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Remove music from a video or audio file", "url": "https://ashrafulsh.github.io/unscore/remove-music-from-video/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "WebAssembly and AudioWorklet", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is my file uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page downloads a 1 MB engine once and runs it on your computer."}}, {"@type": "Question", "name": "Is there a size or length limit?", "acceptedAnswer": {"@type": "Answer", "text": "You can listen to files of any length. Saving works up to 40 minutes, because longer recordings need more memory than a browser tab can count on."}}, {"@type": "Question", "name": "Can it separate a song into vocals and instruments?", "acceptedAnswer": {"@type": "Answer", "text": "Not well. Unscore is made for speech: talks, lessons, interviews, vlogs, voice notes. For songs, use a stem separator such as Demucs."}}, {"@type": "Question", "name": "Can I do this for YouTube videos?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with the extension. It cleans YouTube videos while they play, so you don't need a file."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unscore", "item": "https://ashrafulsh.github.io/unscore/"}, {"@type": "ListItem", "position": 2, "name": "Remove music from a video or audio file", "item": "https://ashrafulsh.github.io/unscore/remove-music-from-video/"}]}]}</script>
+</head>
+<body class="article">
+<header class="top">
+<a class="brand" href="../"><img src="../assets/logo.svg" width="36" height="36" alt="">Unscore</a>
+<nav><a href="../remove-background-music-from-youtube-video/">YouTube</a><a href="../remove-music-from-video/" aria-current=page>Clean a file</a><a href="../compare/">Compare</a><a href="../faq/">Questions</a></nav>
+<div class="languages"><a href="../bn/" lang="bn" hreflang="bn">বাংলা</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a></div>
+</header>
+<main>
+<div class="opening"><h1>Remove music from a video or audio file</h1><p>Pick a file and hear it without the music right away. It never leaves your computer: the cleaning happens in this page, not on a server.</p></div>
+<div id="cleaner"><label id="drop">
+    <input id="pick" type="file" accept="audio/*,video/*">
+    <strong data-i18n="fileChoose">Choose a file</strong>
+    <span data-i18n="fileDrop">or drop it here</span>
+  </label>
+  <section id="player" hidden>
+    <h2 id="file-name"></h2>
+    <video id="media" controls></video>
+    <p data-i18n="filePlayHint">Press play to hear it without the music.</p>
+    <label class="slider"><span><span data-i18n="strength">Remove music</span> <output id="amount">100%</output></span>
+      <input id="strength" type="range" min="0" max="100" step="5" value="100"></label>
+    <div class="actions">
+      <button id="preview" type="button" data-i18n="preview">Hold to hear the original</button>
+      <button id="save" type="button" class="primary" data-i18n="fileSave">Save clean audio (WAV)</button>
+      <button id="cancel" type="button" data-i18n="fileCancel" hidden>Cancel</button>
+    </div>
+    <progress id="progress" max="1" value="0" hidden></progress>
+  </section>
+  <p id="message" role="status"></p>
+</div>
+<script type="application/json" id="messages">{"fileTooLong": "Files longer than 40 minutes can be played here, but not saved.", "fileWorking": "Cleaning: {}%", "fileDone": "Saved to your downloads", "fileUnreadable": "Your browser can't play this file. Try MP4, WebM, MP3, M4A or WAV."}</script>
+<script src="../app/cleaner-node.js" defer></script><script type="module" src="../app/cleaner.js"></script>
+<section class="block"><h2>How it works</h2><div><ol>
+<li><strong>Choose a file.</strong> MP4, WebM, MP3, M4A, WAV and anything else your browser can play.</li>
+<li><strong>Press play.</strong> You hear the voice without the music. Hold the button to compare it with the original.</li>
+<li><strong>Save the clean audio.</strong> You get a 48 kHz stereo WAV. A 50 second clip took 12 seconds on a busy laptop.</li>
+</ol></div></section>
+<section class="block"><h2>Put the clean sound back in the video</h2><div>
+<p>The saved WAV is exactly as long as the original. In any video editor, mute the old audio track, drop the WAV in at the start and export. With ffmpeg it is one line:</p>
+<p class="scroll"><code style="white-space:nowrap">ffmpeg -i video.mp4 -i "video (no music).wav" -map 0:v -map 1:a -c:v copy clean.mp4</code></p></div></section>
+<section class="block"><h2>Good to know</h2><div class="questions">
+<details><summary>Is my file uploaded?</summary><p>No. The page downloads a 1 MB engine once and runs it on your computer.</p></details>
+<details><summary>Is there a size or length limit?</summary><p>You can listen to files of any length. Saving works up to 40 minutes, because longer recordings need more memory than a browser tab can count on.</p></details>
+<details><summary>Can it separate a song into vocals and instruments?</summary><p>Not well. Unscore is made for speech: talks, lessons, interviews, vlogs, voice notes. For songs, use a stem separator such as Demucs.</p></details>
+<details><summary>Can I do this for YouTube videos?</summary><p>Yes, with the extension. It cleans <a href="../remove-background-music-from-youtube-video/">YouTube videos while they play</a>, so you don't need a file.</p></details>
+</div></section>
+
+</main>
+<section class="closing"><div><h2>Hear what they said, not the backing track.</h2><a class="button" href="../#install">Get Unscore for Chrome</a></div></section>
+<footer class="bottom"><p>Unscore is an independent open source project. YouTube is a trademark of Google LLC, which has no connection to Unscore.</p><nav><a href="../haram-music-remover/">Haram music remover</a><a href="../privacy/">Privacy</a><a href="../compare/">Compare</a><a href="../faq/">Questions</a><a href="https://github.com/ashrafulsh/unscore">Source code</a></nav></footer>
+</body>
+</html>

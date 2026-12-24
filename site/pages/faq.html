@@ -1,0 +1,25 @@
+{"lang": "en", "path": "faq/",
+ "title": "Unscore Questions: Removing Music from Videos",
+ "description": "Answers about removing background music with Unscore: supported sites and browsers, permissions, CPU use, singing, files, and what to do if it doesn't work.",
+ "h1": "Questions and fixes"}
+---
+<section class="block"><h2>Using it</h2><div class="questions">
+<details><summary>How do I turn it off for one video?</summary><p>Click the eraser in the YouTube player or press Alt+Shift+U. This turns Unscore off for the whole site until you turn it on again. To compare for a moment, hold “Hold to hear the original” in the popup.</p></details>
+<details><summary>How do I use it on sites other than YouTube?</summary><p>Play the video, open the Unscore popup and press the button. To skip that step next time, tick “Always clean on” for that site.</p></details>
+<details><summary>Can I change the keyboard shortcut?</summary><p>Yes. Open <code>chrome://extensions/shortcuts</code> and set your own.</p></details>
+<details><summary>Can I keep a little of the music?</summary><p>Yes. Move the “Remove music” slider down. At 0% you hear the original.</p></details>
+</div></section>
+<section class="block"><h2>When something is wrong</h2><div class="questions">
+<details><summary>The popup says the site locks its audio. What now?</summary><p>Press the button again. Chrome asks whether Unscore may capture tab sound. After you allow it, open the popup once more to start. Chrome needs that second click.</p></details>
+<details><summary>The popup says to click the page.</summary><p>Browsers don't let a page start new sound before you interact with it. One click anywhere on the page is enough.</p></details>
+<details><summary>The voice sounds thin or watery.</summary><p>That happens when the music is much louder than the speaker. Lower the slider to around 70% to bring back some of the original sound.</p></details>
+<details><summary>The sound stutters.</summary><p>Turn on light mode in the popup. It uses a model several times smaller.</p></details>
+<details><summary>Another audio extension is running too. Is that a problem?</summary><p>It can be. Only one extension can take over a player's sound. Turn off volume boosters and equalisers for that tab and reload it.</p></details>
+</div></section>
+<section class="block"><h2>How it's built</h2><div class="questions">
+<details><summary>Which AI model does it use?</summary><p>FastEnhancer, an open speech enhancement model, compiled to Rust and WebAssembly. It estimates which part of the sound is speech 94 times a second and turns the rest down.</p></details>
+<details><summary>Whose voice is in the demo?</summary><p>A reader from Google's <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a> speech dataset, shared under CC BY 4.0. We mixed it with music made for this site.</p></details>
+<details><summary>Why does it need permission for YouTube?</summary><p>To place its button in the player and process the sound there. It has no access to other sites until you click it on one or allow a site.</p></details>
+<details><summary>Is there a Firefox or Safari version?</summary><p>Not yet. Unscore runs in Chrome, Edge, Brave, Vivaldi, Opera and other Chromium browsers from version 116. The <a href="{{root}}remove-music-from-video/">file cleaner page</a> also works in current Firefox.</p></details>
+<details><summary>Does it work with Netflix and other paid services?</summary><p>No. Their audio is copy protected and extensions can't read it.</p></details>
+</div></section>

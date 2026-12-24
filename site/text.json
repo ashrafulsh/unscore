@@ -1,0 +1,53 @@
+{
+  "en": {
+    "nav": { "youtube": "YouTube", "file": "Clean a file", "compare": "Compare", "faq": "Questions" },
+    "cta": "Get Unscore for Chrome", "cta_store": "Add to Chrome, free",
+    "demo_label": "Live demo", "demo_slider": "How much music to erase", "demo_play": "Play the demo", "demo_stop": "Pause",
+    "demo_hint": "Play it, then drag the eraser across. The same engine as the extension runs right here in the page.",
+    "demo_status": "Erasing {}% of the music. Drag the eraser.", "demo_failed": "This browser can't run the demo. Try a current version of Chrome, Edge or Firefox.",
+    "install": [
+      "<a href=\"{zip}\">Download unscore.zip</a> and unzip it.",
+      "Open <code>chrome://extensions</code> and turn on Developer mode.",
+      "Choose “Load unpacked” and pick the unzipped folder.",
+      "Open a YouTube video. The two-colour eraser in the player means Unscore is on."
+    ],
+    "closing": "Hear what they said, not the backing track.",
+    "footer_note": "Unscore is an independent open source project. YouTube is a trademark of Google LLC, which has no connection to Unscore.",
+    "footer_links": [["Haram music remover", "haram-music-remover/"], ["Privacy", "privacy/"], ["Compare", "compare/"], ["Questions", "faq/"]],
+    "source": "Source code"
+  },
+  "bn": {
+    "nav": { "youtube": "YouTube", "file": "ফাইল পরিষ্কার", "compare": "তুলনা", "faq": "প্রশ্ন" },
+    "cta": "Chrome-এর জন্য Unscore নিন", "cta_store": "Chrome-এ যোগ করুন, ফ্রি",
+    "demo_label": "ডেমো", "demo_slider": "কতটা মিউজিক মুছবে", "demo_play": "ডেমো চালান", "demo_stop": "থামান",
+    "demo_hint": "চালিয়ে ইরেজারটা টেনে দেখুন। এক্সটেনশনের ইঞ্জিনটাই এই পেজে চলছে।",
+    "demo_status": "মিউজিক মোছা হচ্ছে {}%। ইরেজার টেনে দেখুন।", "demo_failed": "এই ব্রাউজারে ডেমো চলে না। নতুন Chrome, Edge বা Firefox দিয়ে দেখুন।",
+    "install": [
+      "<a href=\"{zip}\">unscore.zip ডাউনলোড করুন</a>, তারপর আনজিপ করুন।",
+      "<code>chrome://extensions</code> খুলে Developer mode চালু করুন।",
+      "“Load unpacked” চেপে আনজিপ করা ফোল্ডারটি বেছে নিন।",
+      "একটা YouTube ভিডিও খুলুন। প্লেয়ারে দুই রঙের ইরেজার দেখা গেলে Unscore চালু আছে।"
+    ],
+    "closing": "কথাটা শুনুন, পেছনের বাজনা নয়।",
+    "footer_note": "Unscore একটি স্বাধীন ওপেন সোর্স প্রজেক্ট। YouTube হলো Google LLC-এর ট্রেডমার্ক, Unscore-এর সাথে Google-এর কোনো সম্পর্ক নেই।",
+    "footer_links": [["Haram music remover", "haram-music-remover/"], ["প্রাইভেসি", "privacy/"], ["তুলনা", "compare/"], ["প্রশ্ন", "faq/"]],
+    "source": "সোর্স কোড"
+  },
+  "ar": {
+    "nav": { "youtube": "يوتيوب", "file": "تنظيف ملف", "compare": "مقارنة", "faq": "أسئلة" },
+    "cta": "احصل على Unscore لمتصفح Chrome", "cta_store": "أضفه إلى Chrome مجانًا",
+    "demo_label": "تجربة حية", "demo_slider": "مقدار الموسيقى المحذوفة", "demo_play": "شغّل التجربة", "demo_stop": "إيقاف مؤقت",
+    "demo_hint": "شغّل المقطع ثم اسحب الممحاة. محرك الإضافة نفسه يعمل هنا داخل الصفحة.",
+    "demo_status": "نسبة حذف الموسيقى {}%. اسحب الممحاة.", "demo_failed": "لا يستطيع هذا المتصفح تشغيل التجربة. جرّب إصدارًا حديثًا من Chrome أو Edge أو Firefox.",
+    "install": [
+      "<a href=\"{zip}\">نزّل unscore.zip</a> ثم فك ضغطه.",
+      "افتح <code>chrome://extensions</code> وفعّل وضع المطوّر (Developer mode).",
+      "اختر “Load unpacked” ثم حدد المجلد الذي فككت ضغطه.",
+      "افتح أي فيديو على يوتيوب. ظهور الممحاة ذات اللونين في المشغّل يعني أن Unscore يعمل."
+    ],
+    "closing": "اسمع الكلام، لا الموسيقى التي خلفه.",
+    "footer_note": "Unscore مشروع مستقل مفتوح المصدر. يوتيوب علامة تجارية لشركة Google LLC ولا علاقة لها بـ Unscore.",
+    "footer_links": [["Haram music remover", "haram-music-remover/"], ["الخصوصية", "privacy/"], ["مقارنة", "compare/"], ["أسئلة", "faq/"]],
+    "source": "الشيفرة المصدرية"
+  }
+}

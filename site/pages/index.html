@@ -1,0 +1,52 @@
+{
+ "lang": "en",
+ "path": "",
+ "kind": "home",
+ "schema": "app",
+ "title": "Background Music Remover Extension for YouTube | Unscore",
+ "description": "Unscore removes background music from YouTube and other sites while you watch and keeps the voice. Free Chrome extension, runs on your device, no account.",
+ "h1": "Remove background music. Keep the voice.",
+ "lead": "<p>Unscore is a free browser extension that erases the music from YouTube videos and other sites as they play. Speech stays. Nothing is uploaded and there is no app to install.</p><div class=\"actions-row\">{{cta}}<a href=\"{{root}}remove-music-from-video/\">Or clean a file here, no install</a></div>"
+}
+---
+{{demo}}
+<section class="feature"><div><h2>It works while you watch</h2>
+<p>Most tools that remove music from a video want the link, then make you wait. Unscore cleans the sound inside the player as it comes in, about 21 milliseconds behind the original, so lips and words still match.</p>
+<ul>
+<li><strong>Every YouTube video, Shorts and embeds included.</strong> No click needed.</li>
+<li><strong>Other sites with one click</strong> or Alt+Shift+U. Choose “Always clean on this site” and it starts by itself there too.</li>
+<li><strong>Background tabs.</strong> Switch tabs or minimise the window and the lecture stays clean. Several tabs can run at once, and the popup lists them.</li>
+<li><strong>Your own files.</strong> Open a video or audio file, listen without the music, save the clean sound as WAV.</li>
+<li><strong>Quiet music under speech.</strong> Unscore doesn't wait for loud songs. It works on the soft track behind a talk as well.</li>
+</ul></div>
+<figure class="popup"><img src="{{root}}assets/popup.png" width="672" height="848" alt="Unscore popup showing the voice level, the music removed, a hold to hear the original button and a strength slider" loading="lazy">
+<figcaption>The popup shows how much is being removed.</figcaption></figure>
+<div class="player"><figure><img src="{{root}}assets/player.png" width="1746" height="240" alt="YouTube player controls with the pink and blue Unscore eraser button next to the captions and settings buttons" loading="lazy">
+<figcaption>On YouTube it starts by itself. Click the eraser in the player to bring the music back.</figcaption></figure></div></section>
+
+<section class="block"><h2>Light on your computer</h2><div>
+<p>The engine is written in Rust and compiled to WebAssembly. In our tests it used about 13% of one laptop CPU core and 2.6 MB of memory for the model. When the video is silent it sleeps.</p>
+<p>Slower machine? Light mode uses a smaller model that needs 2 to 4% of a core and removes a little less. Unscore moves to it by itself if your computer can't keep up.</p></div></section>
+
+<section class="wide"><h2>What we measured</h2>
+<p>We mixed real songs with real speech and compared the result with the clean recording. These are averages over 12 mixes, so your video can do better or worse.</p>
+<div class="scroll"><table><thead><tr><th>What was playing</th><th>Before</th><th>After Unscore</th></tr></thead><tbody>
+<tr><td>Speech, with music at half its power</td><td>Voice 2 times stronger than the rest</td><td>Voice 12 times stronger</td></tr>
+<tr><td>Speech, with music at twice its power</td><td>Voice at half the rest</td><td>Voice 3.4 times stronger</td></tr>
+<tr><td>Music only, nobody speaking</td><td>Full volume</td><td>51 dB quieter on average, 18 dB in the worst mix</td></tr>
+</tbody></table></div></section>
+
+<section class="block"><h2>What it can't do</h2><div>
+<p>Unscore keeps <em>speech</em>. Singing over instruments sounds a lot like music to it, so songs and nasheeds with instruments lose part of the voice. Recitation without instruments passes through well.</p>
+<p>Short bits of music can slip through, mostly in the first second of a tune. Sounds such as applause, traffic and birdsong are removed along with the music. Videos with copy protection (DRM) can't be cleaned.</p></div></section>
+
+<section class="block" id="install"><h2>Install it</h2><div>{{install}}
+<p class="note">Works in Chrome, Edge, Brave and other Chromium browsers from version 116.</p></div></section>
+
+<section class="block"><h2>Questions people ask</h2><div class="questions">
+<details><summary>Is Unscore free?</summary><p>Yes. No account, no trial, no paid tier and no ads. The source code is public under the MIT licence.</p></details>
+<details><summary>Does it send my videos or audio anywhere?</summary><p>No. The audio is processed on your device, inside the browser. Unscore has no server and no analytics.</p></details>
+<details><summary>Does it remove all sound, or only the music?</summary><p>It keeps the human voice and removes nearly everything else. A slider sets how much is removed, and you can hold a button to hear the original.</p></details>
+<details><summary>Does it work when the video is in another tab?</summary><p>Yes. Unscore keeps cleaning when you switch tabs, minimise the window or play several tabs together.</p></details>
+<details><summary>Which languages does it speak?</summary><p>The extension is in English, Bengali, Arabic, Urdu, Indonesian, Turkish and Hindi. The voice in the video can be in any language.</p></details>
+</div></section>
