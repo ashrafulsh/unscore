@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore: הסרת מוזיקת רקע, הקול נשאר"
+  },
+  "description": {
+    "message": "מסיר מוזיקת רקע ב-YouTube ובכל אתר בזמן הצפייה ומשאיר את הקול. חינם, פרטי, בלי חשבון."
+  },
+  "shortcut": {
+    "message": "הפעלה או כיבוי של Unscore בכרטיסייה הזו"
+  },
+  "voice": {
+    "message": "קול"
+  },
+  "removed": {
+    "message": "מוזיקה שהוסרה"
+  },
+  "preview": {
+    "message": "לחיצה ארוכה לשמיעת המקור"
+  },
+  "strength": {
+    "message": "הסרת מוזיקה"
+  },
+  "light": {
+    "message": "מצב קל (פחות CPU, מסיר פחות)"
+  },
+  "otherTabs": {
+    "message": "פועל גם בכרטיסיות אחרות"
+  },
+  "cleanFile": {
+    "message": "ניקוי קובץ"
+  },
+  "private": {
+    "message": "שום דבר לא יוצא מהמכשיר"
+  },
+  "untitled": {
+    "message": "כרטיסייה ללא שם"
+  },
+  "always": {
+    "message": "ניקוי תמידי באתר $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "המוזיקה מוסרת"
+  },
+  "stateIdle": {
+    "message": "מוכן. הפעילו את הסרטון"
+  },
+  "stateOff": {
+    "message": "כבוי באתר הזה"
+  },
+  "stateNone": {
+    "message": "ניקוי הכרטיסייה הזו"
+  },
+  "stateUnsupported": {
+    "message": "Unscore לא יכול לפעול בדף הזה"
+  },
+  "hintBlocked": {
+    "message": "האתר הזה נועל את השמע שלו. לחצו על הכפתור כדי לנקות אותו דרך שמע הכרטיסייה."
+  },
+  "hintReload": {
+    "message": "Unscore עודכן. לחצו על הכפתור כדי לטעון את הדף מחדש."
+  },
+  "hintWaiting": {
+    "message": "לחצו במקום כלשהו בדף כדי להתחיל."
+  },
+  "hintPermission": {
+    "message": "ההרשאה ניתנה. פתחו את Unscore פעם נוספת כדי לנקות את הכרטיסייה הזו."
+  },
+  "hintFailed": {
+    "message": "זה לא עבד. טענו את הדף מחדש, הפעילו את הסרטון ונסו שוב."
+  },
+  "playerOn": {
+    "message": "Unscore פועל: המוזיקה הוסרה"
+  },
+  "playerOff": {
+    "message": "Unscore כבוי: הצליל המקורי"
+  },
+  "fileTitle": {
+    "message": "הסרת מוזיקה מקובץ"
+  },
+  "fileIntro": {
+    "message": "פתחו קובץ וידאו או שמע. הוא יתנגן כאן בלי המוזיקה, ואפשר לשמור את השמע הנקי."
+  },
+  "fileChoose": {
+    "message": "בחירת קובץ"
+  },
+  "fileDrop": {
+    "message": "או גררו לכאן"
+  },
+  "fileSave": {
+    "message": "שמירת השמע הנקי (WAV)"
+  },
+  "fileWorking": {
+    "message": "מנקה: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "נשמר בתיקיית ההורדות"
+  },
+  "fileCancel": {
+    "message": "ביטול"
+  },
+  "fileTooLong": {
+    "message": "קבצים ארוכים מ-40 דקות אפשר להשמיע כאן, אבל לא לשמור."
+  },
+  "fileUnreadable": {
+    "message": "הדפדפן לא יכול להשמיע את הקובץ הזה. נסו MP4, WebM, MP3, M4A או WAV."
+  },
+  "filePlayHint": {
+    "message": "לחצו על הפעלה כדי לשמוע בלי המוזיקה."
+  }
+}

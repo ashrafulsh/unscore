@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore: 動画のBGMを消して声だけを残す"
+  },
+  "description": {
+    "message": "YouTubeやあらゆるサイトのBGMを再生しながら消し、声を残します。無料、プライベート、アカウント不要。"
+  },
+  "shortcut": {
+    "message": "このタブで Unscore をオンまたはオフにする"
+  },
+  "voice": {
+    "message": "声"
+  },
+  "removed": {
+    "message": "消した音楽"
+  },
+  "preview": {
+    "message": "長押しで元の音を聞く"
+  },
+  "strength": {
+    "message": "音楽を消す"
+  },
+  "light": {
+    "message": "軽量モード（CPU使用量と効果を抑える）"
+  },
+  "otherTabs": {
+    "message": "他のタブでも動作中"
+  },
+  "cleanFile": {
+    "message": "ファイルを処理"
+  },
+  "private": {
+    "message": "データは端末の外に出ません"
+  },
+  "untitled": {
+    "message": "無題のタブ"
+  },
+  "always": {
+    "message": "$VALUE$ で常に使う",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "音楽を消しています"
+  },
+  "stateIdle": {
+    "message": "準備完了。再生してください"
+  },
+  "stateOff": {
+    "message": "このサイトではオフ"
+  },
+  "stateNone": {
+    "message": "このタブの音楽を消す"
+  },
+  "stateUnsupported": {
+    "message": "このページでは Unscore を使えません"
+  },
+  "hintBlocked": {
+    "message": "このサイトは音声を保護しています。ボタンを押すとタブの音声を使って処理します。"
+  },
+  "hintReload": {
+    "message": "Unscore が更新されました。ボタンを押してページを再読み込みしてください。"
+  },
+  "hintWaiting": {
+    "message": "ページのどこかをクリックすると始まります。"
+  },
+  "hintPermission": {
+    "message": "許可されました。Unscore をもう一度開くと、このタブの処理が始まります。"
+  },
+  "hintFailed": {
+    "message": "うまくいきませんでした。ページを再読み込みし、動画を再生してからもう一度お試しください。"
+  },
+  "playerOn": {
+    "message": "Unscore オン: 音楽を消しています"
+  },
+  "playerOff": {
+    "message": "Unscore オフ: 元の音"
+  },
+  "fileTitle": {
+    "message": "ファイルから音楽を消す"
+  },
+  "fileIntro": {
+    "message": "動画または音声ファイルを開くと、音楽なしで再生できます。処理後の音声は保存できます。"
+  },
+  "fileChoose": {
+    "message": "ファイルを選択"
+  },
+  "fileDrop": {
+    "message": "またはここにドロップ"
+  },
+  "fileSave": {
+    "message": "処理後の音声を保存（WAV）"
+  },
+  "fileWorking": {
+    "message": "処理中: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "ダウンロードに保存しました"
+  },
+  "fileCancel": {
+    "message": "キャンセル"
+  },
+  "fileTooLong": {
+    "message": "40分を超えるファイルは再生できますが、保存はできません。"
+  },
+  "fileUnreadable": {
+    "message": "ブラウザでこのファイルを再生できません。MP4、WebM、MP3、M4A、WAV をお試しください。"
+  },
+  "filePlayHint": {
+    "message": "再生ボタンを押すと、音楽なしで聞けます。"
+  }
+}

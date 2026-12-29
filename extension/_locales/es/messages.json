@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore: quita la música de fondo y deja la voz"
+  },
+  "description": {
+    "message": "Quita la música de fondo en YouTube y cualquier sitio, en directo, y conserva la voz. Gratis, privado y sin cuenta."
+  },
+  "shortcut": {
+    "message": "Activar o desactivar Unscore en esta pestaña"
+  },
+  "voice": {
+    "message": "Voz"
+  },
+  "removed": {
+    "message": "Música eliminada"
+  },
+  "preview": {
+    "message": "Mantén pulsado para oír el original"
+  },
+  "strength": {
+    "message": "Quitar música"
+  },
+  "light": {
+    "message": "Modo ligero (usa menos CPU, quita menos)"
+  },
+  "otherTabs": {
+    "message": "También activo en otras pestañas"
+  },
+  "cleanFile": {
+    "message": "Limpiar un archivo"
+  },
+  "private": {
+    "message": "Nada sale de tu dispositivo"
+  },
+  "untitled": {
+    "message": "Pestaña sin título"
+  },
+  "always": {
+    "message": "Limpiar siempre en $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "Quitando la música"
+  },
+  "stateIdle": {
+    "message": "Listo. Reproduce el vídeo"
+  },
+  "stateOff": {
+    "message": "Desactivado en este sitio"
+  },
+  "stateNone": {
+    "message": "Limpiar esta pestaña"
+  },
+  "stateUnsupported": {
+    "message": "Unscore no funciona en esta página"
+  },
+  "hintBlocked": {
+    "message": "Este sitio bloquea su audio. Pulsa el botón para limpiarlo con el audio de la pestaña."
+  },
+  "hintReload": {
+    "message": "Unscore se ha actualizado. Pulsa el botón para recargar la página."
+  },
+  "hintWaiting": {
+    "message": "Haz clic en cualquier parte de la página para empezar."
+  },
+  "hintPermission": {
+    "message": "Permitido. Abre Unscore otra vez para limpiar esta pestaña."
+  },
+  "hintFailed": {
+    "message": "No ha funcionado. Recarga la página, reproduce el vídeo e inténtalo de nuevo."
+  },
+  "playerOn": {
+    "message": "Unscore activado: sin música"
+  },
+  "playerOff": {
+    "message": "Unscore desactivado: sonido original"
+  },
+  "fileTitle": {
+    "message": "Quitar la música de un archivo"
+  },
+  "fileIntro": {
+    "message": "Abre un archivo de vídeo o audio. Se reproduce aquí sin la música y puedes guardar el audio limpio."
+  },
+  "fileChoose": {
+    "message": "Elegir un archivo"
+  },
+  "fileDrop": {
+    "message": "o suéltalo aquí"
+  },
+  "fileSave": {
+    "message": "Guardar audio limpio (WAV)"
+  },
+  "fileWorking": {
+    "message": "Limpiando: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "Guardado en tus descargas"
+  },
+  "fileCancel": {
+    "message": "Cancelar"
+  },
+  "fileTooLong": {
+    "message": "Los archivos de más de 40 minutos se pueden reproducir aquí, pero no guardar."
+  },
+  "fileUnreadable": {
+    "message": "Tu navegador no puede reproducir este archivo. Prueba con MP4, WebM, MP3, M4A o WAV."
+  },
+  "filePlayHint": {
+    "message": "Pulsa reproducir para oírlo sin la música."
+  }
+}

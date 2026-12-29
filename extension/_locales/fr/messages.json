@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore : supprimer la musique de fond, garder la voix"
+  },
+  "description": {
+    "message": "Supprime la musique de fond sur YouTube et tout site, en direct, et garde la voix. Gratuit, privé, sans compte."
+  },
+  "shortcut": {
+    "message": "Activer ou désactiver Unscore dans cet onglet"
+  },
+  "voice": {
+    "message": "Voix"
+  },
+  "removed": {
+    "message": "Musique supprimée"
+  },
+  "preview": {
+    "message": "Maintenir pour écouter l'original"
+  },
+  "strength": {
+    "message": "Supprimer la musique"
+  },
+  "light": {
+    "message": "Mode léger (moins de CPU, supprime moins)"
+  },
+  "otherTabs": {
+    "message": "Actif aussi dans d'autres onglets"
+  },
+  "cleanFile": {
+    "message": "Nettoyer un fichier"
+  },
+  "private": {
+    "message": "Rien ne quitte votre appareil"
+  },
+  "untitled": {
+    "message": "Onglet sans titre"
+  },
+  "always": {
+    "message": "Toujours nettoyer sur $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "Musique en cours de suppression"
+  },
+  "stateIdle": {
+    "message": "Prêt. Lancez la vidéo"
+  },
+  "stateOff": {
+    "message": "Désactivé sur ce site"
+  },
+  "stateNone": {
+    "message": "Nettoyer cet onglet"
+  },
+  "stateUnsupported": {
+    "message": "Unscore ne fonctionne pas sur cette page"
+  },
+  "hintBlocked": {
+    "message": "Ce site verrouille son audio. Appuyez sur le bouton pour le nettoyer via l'audio de l'onglet."
+  },
+  "hintReload": {
+    "message": "Unscore a été mis à jour. Appuyez sur le bouton pour recharger la page."
+  },
+  "hintWaiting": {
+    "message": "Cliquez n'importe où sur la page pour commencer."
+  },
+  "hintPermission": {
+    "message": "Autorisé. Ouvrez Unscore encore une fois pour nettoyer cet onglet."
+  },
+  "hintFailed": {
+    "message": "Cela n'a pas marché. Rechargez la page, lancez la vidéo, puis réessayez."
+  },
+  "playerOn": {
+    "message": "Unscore est activé : musique supprimée"
+  },
+  "playerOff": {
+    "message": "Unscore est désactivé : son d'origine"
+  },
+  "fileTitle": {
+    "message": "Supprimer la musique d'un fichier"
+  },
+  "fileIntro": {
+    "message": "Ouvrez un fichier vidéo ou audio. Il est lu ici sans la musique, et vous pouvez enregistrer l'audio nettoyé."
+  },
+  "fileChoose": {
+    "message": "Choisir un fichier"
+  },
+  "fileDrop": {
+    "message": "ou déposez-le ici"
+  },
+  "fileSave": {
+    "message": "Enregistrer l'audio nettoyé (WAV)"
+  },
+  "fileWorking": {
+    "message": "Nettoyage : $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "Enregistré dans vos téléchargements"
+  },
+  "fileCancel": {
+    "message": "Annuler"
+  },
+  "fileTooLong": {
+    "message": "Les fichiers de plus de 40 minutes peuvent être lus ici, mais pas enregistrés."
+  },
+  "fileUnreadable": {
+    "message": "Votre navigateur ne peut pas lire ce fichier. Essayez MP4, WebM, MP3, M4A ou WAV."
+  },
+  "filePlayHint": {
+    "message": "Appuyez sur lecture pour l'écouter sans la musique."
+  }
+}

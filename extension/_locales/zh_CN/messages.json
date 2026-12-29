@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore：去除视频背景音乐，保留人声"
+  },
+  "description": {
+    "message": "在 YouTube 和任意网站上实时去除背景音乐，保留人声。免费、私密、无需账号。"
+  },
+  "shortcut": {
+    "message": "在此标签页中开启或关闭 Unscore"
+  },
+  "voice": {
+    "message": "人声"
+  },
+  "removed": {
+    "message": "已去除的音乐"
+  },
+  "preview": {
+    "message": "按住听原声"
+  },
+  "strength": {
+    "message": "去除音乐"
+  },
+  "light": {
+    "message": "轻量模式（占用 CPU 更少，去除较弱）"
+  },
+  "otherTabs": {
+    "message": "其他标签页也在运行"
+  },
+  "cleanFile": {
+    "message": "处理文件"
+  },
+  "private": {
+    "message": "数据不会离开您的设备"
+  },
+  "untitled": {
+    "message": "无标题标签页"
+  },
+  "always": {
+    "message": "在 $VALUE$ 上始终开启",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "正在去除音乐"
+  },
+  "stateIdle": {
+    "message": "已就绪，请播放视频"
+  },
+  "stateOff": {
+    "message": "已在此网站关闭"
+  },
+  "stateNone": {
+    "message": "处理此标签页"
+  },
+  "stateUnsupported": {
+    "message": "Unscore 无法在此页面运行"
+  },
+  "hintBlocked": {
+    "message": "此网站锁定了音频。按下按钮，改用标签页音频来处理。"
+  },
+  "hintReload": {
+    "message": "Unscore 已更新。按下按钮重新加载此页面。"
+  },
+  "hintWaiting": {
+    "message": "点击页面任意位置即可开始。"
+  },
+  "hintPermission": {
+    "message": "已允许。请再打开一次 Unscore，开始处理此标签页。"
+  },
+  "hintFailed": {
+    "message": "没有成功。请重新加载页面，播放视频，然后重试。"
+  },
+  "playerOn": {
+    "message": "Unscore 已开启：音乐已去除"
+  },
+  "playerOff": {
+    "message": "Unscore 已关闭：原声"
+  },
+  "fileTitle": {
+    "message": "去除文件中的音乐"
+  },
+  "fileIntro": {
+    "message": "打开视频或音频文件，即可在这里播放无音乐的版本，并保存处理后的音频。"
+  },
+  "fileChoose": {
+    "message": "选择文件"
+  },
+  "fileDrop": {
+    "message": "或拖放到这里"
+  },
+  "fileSave": {
+    "message": "保存处理后的音频（WAV）"
+  },
+  "fileWorking": {
+    "message": "正在处理：$VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "已保存到下载内容"
+  },
+  "fileCancel": {
+    "message": "取消"
+  },
+  "fileTooLong": {
+    "message": "超过 40 分钟的文件可以在这里播放，但无法保存。"
+  },
+  "fileUnreadable": {
+    "message": "浏览器无法播放此文件。请尝试 MP4、WebM、MP3、M4A 或 WAV。"
+  },
+  "filePlayHint": {
+    "message": "按播放键，收听无音乐的版本。"
+  }
+}

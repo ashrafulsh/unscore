@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore：移除影片背景音樂，保留人聲"
+  },
+  "description": {
+    "message": "在 YouTube 和任何網站上即時移除背景音樂，保留人聲。免費、私密、不需帳號。"
+  },
+  "shortcut": {
+    "message": "在此分頁中開啟或關閉 Unscore"
+  },
+  "voice": {
+    "message": "人聲"
+  },
+  "removed": {
+    "message": "已移除的音樂"
+  },
+  "preview": {
+    "message": "按住聽原聲"
+  },
+  "strength": {
+    "message": "移除音樂"
+  },
+  "light": {
+    "message": "輕量模式（使用較少 CPU，移除較弱）"
+  },
+  "otherTabs": {
+    "message": "其他分頁也在執行"
+  },
+  "cleanFile": {
+    "message": "處理檔案"
+  },
+  "private": {
+    "message": "資料不會離開你的裝置"
+  },
+  "untitled": {
+    "message": "無標題分頁"
+  },
+  "always": {
+    "message": "在 $VALUE$ 上一律開啟",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "正在移除音樂"
+  },
+  "stateIdle": {
+    "message": "已就緒，請播放影片"
+  },
+  "stateOff": {
+    "message": "已在此網站關閉"
+  },
+  "stateNone": {
+    "message": "處理此分頁"
+  },
+  "stateUnsupported": {
+    "message": "Unscore 無法在此頁面執行"
+  },
+  "hintBlocked": {
+    "message": "此網站鎖定了音訊。按下按鈕，改用分頁音訊來處理。"
+  },
+  "hintReload": {
+    "message": "Unscore 已更新。按下按鈕重新載入此頁面。"
+  },
+  "hintWaiting": {
+    "message": "點一下頁面任何位置即可開始。"
+  },
+  "hintPermission": {
+    "message": "已允許。請再開啟一次 Unscore，開始處理此分頁。"
+  },
+  "hintFailed": {
+    "message": "沒有成功。請重新載入頁面、播放影片，然後再試一次。"
+  },
+  "playerOn": {
+    "message": "Unscore 已開啟：音樂已移除"
+  },
+  "playerOff": {
+    "message": "Unscore 已關閉：原聲"
+  },
+  "fileTitle": {
+    "message": "移除檔案中的音樂"
+  },
+  "fileIntro": {
+    "message": "開啟影片或音訊檔案，即可在這裡播放沒有音樂的版本，並儲存處理後的音訊。"
+  },
+  "fileChoose": {
+    "message": "選擇檔案"
+  },
+  "fileDrop": {
+    "message": "或拖放到這裡"
+  },
+  "fileSave": {
+    "message": "儲存處理後的音訊（WAV）"
+  },
+  "fileWorking": {
+    "message": "正在處理：$VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "已儲存到下載項目"
+  },
+  "fileCancel": {
+    "message": "取消"
+  },
+  "fileTooLong": {
+    "message": "超過 40 分鐘的檔案可以在這裡播放，但無法儲存。"
+  },
+  "fileUnreadable": {
+    "message": "瀏覽器無法播放此檔案。請試試 MP4、WebM、MP3、M4A 或 WAV。"
+  },
+  "filePlayHint": {
+    "message": "按下播放，聆聽沒有音樂的版本。"
+  }
+}

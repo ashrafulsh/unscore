@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore: remova a música de fundo e mantenha a voz"
+  },
+  "description": {
+    "message": "Remove a música de fundo no YouTube e em qualquer site, ao vivo, e mantém a voz. Grátis, privado e sem conta."
+  },
+  "shortcut": {
+    "message": "Ligar ou desligar o Unscore nesta aba"
+  },
+  "voice": {
+    "message": "Voz"
+  },
+  "removed": {
+    "message": "Música removida"
+  },
+  "preview": {
+    "message": "Segure para ouvir o original"
+  },
+  "strength": {
+    "message": "Remover música"
+  },
+  "light": {
+    "message": "Modo leve (usa menos CPU, remove menos)"
+  },
+  "otherTabs": {
+    "message": "Também ativo em outras abas"
+  },
+  "cleanFile": {
+    "message": "Limpar um arquivo"
+  },
+  "private": {
+    "message": "Nada sai do seu dispositivo"
+  },
+  "untitled": {
+    "message": "Aba sem título"
+  },
+  "always": {
+    "message": "Sempre limpar em $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "Removendo a música"
+  },
+  "stateIdle": {
+    "message": "Pronto. Reproduza o vídeo"
+  },
+  "stateOff": {
+    "message": "Desligado neste site"
+  },
+  "stateNone": {
+    "message": "Limpar esta aba"
+  },
+  "stateUnsupported": {
+    "message": "O Unscore não funciona nesta página"
+  },
+  "hintBlocked": {
+    "message": "Este site bloqueia o áudio. Aperte o botão para limpá-lo pelo áudio da aba."
+  },
+  "hintReload": {
+    "message": "O Unscore foi atualizado. Aperte o botão para recarregar a página."
+  },
+  "hintWaiting": {
+    "message": "Clique em qualquer lugar da página para começar."
+  },
+  "hintPermission": {
+    "message": "Permitido. Abra o Unscore mais uma vez para limpar esta aba."
+  },
+  "hintFailed": {
+    "message": "Não funcionou. Recarregue a página, reproduza o vídeo e tente de novo."
+  },
+  "playerOn": {
+    "message": "Unscore ligado: música removida"
+  },
+  "playerOff": {
+    "message": "Unscore desligado: som original"
+  },
+  "fileTitle": {
+    "message": "Remover a música de um arquivo"
+  },
+  "fileIntro": {
+    "message": "Abra um arquivo de vídeo ou áudio. Ele toca aqui sem a música, e você pode salvar o áudio limpo."
+  },
+  "fileChoose": {
+    "message": "Escolher um arquivo"
+  },
+  "fileDrop": {
+    "message": "ou solte aqui"
+  },
+  "fileSave": {
+    "message": "Salvar áudio limpo (WAV)"
+  },
+  "fileWorking": {
+    "message": "Limpando: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "Salvo nos seus downloads"
+  },
+  "fileCancel": {
+    "message": "Cancelar"
+  },
+  "fileTooLong": {
+    "message": "Arquivos com mais de 40 minutos podem ser reproduzidos aqui, mas não salvos."
+  },
+  "fileUnreadable": {
+    "message": "Seu navegador não consegue reproduzir este arquivo. Tente MP4, WebM, MP3, M4A ou WAV."
+  },
+  "filePlayHint": {
+    "message": "Aperte o play para ouvir sem a música."
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore: 배경음악 제거, 목소리는 그대로"
+  },
+  "description": {
+    "message": "YouTube와 모든 사이트에서 배경음악을 실시간으로 없애고 목소리는 남깁니다. 무료, 비공개, 계정 불필요."
+  },
+  "shortcut": {
+    "message": "이 탭에서 Unscore 켜기 또는 끄기"
+  },
+  "voice": {
+    "message": "목소리"
+  },
+  "removed": {
+    "message": "제거된 음악"
+  },
+  "preview": {
+    "message": "길게 눌러 원본 듣기"
+  },
+  "strength": {
+    "message": "음악 제거"
+  },
+  "light": {
+    "message": "가벼운 모드 (CPU를 덜 쓰고 덜 제거함)"
+  },
+  "otherTabs": {
+    "message": "다른 탭에서도 작동 중"
+  },
+  "cleanFile": {
+    "message": "파일 정리"
+  },
+  "private": {
+    "message": "데이터가 기기 밖으로 나가지 않습니다"
+  },
+  "untitled": {
+    "message": "제목 없는 탭"
+  },
+  "always": {
+    "message": "$VALUE$에서 항상 사용",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "음악 제거 중"
+  },
+  "stateIdle": {
+    "message": "준비됨. 재생하세요"
+  },
+  "stateOff": {
+    "message": "이 사이트에서 꺼짐"
+  },
+  "stateNone": {
+    "message": "이 탭의 음악 제거"
+  },
+  "stateUnsupported": {
+    "message": "이 페이지에서는 Unscore를 쓸 수 없습니다"
+  },
+  "hintBlocked": {
+    "message": "이 사이트는 오디오를 잠가 둡니다. 버튼을 누르면 탭 오디오로 음악을 제거합니다."
+  },
+  "hintReload": {
+    "message": "Unscore가 업데이트되었습니다. 버튼을 눌러 페이지를 새로고침하세요."
+  },
+  "hintWaiting": {
+    "message": "페이지 아무 곳이나 클릭하면 시작합니다."
+  },
+  "hintPermission": {
+    "message": "허용되었습니다. Unscore를 한 번 더 열면 이 탭에서 시작합니다."
+  },
+  "hintFailed": {
+    "message": "작동하지 않았습니다. 페이지를 새로고침하고 동영상을 재생한 뒤 다시 시도하세요."
+  },
+  "playerOn": {
+    "message": "Unscore 켜짐: 음악 제거됨"
+  },
+  "playerOff": {
+    "message": "Unscore 꺼짐: 원본 소리"
+  },
+  "fileTitle": {
+    "message": "파일에서 음악 제거"
+  },
+  "fileIntro": {
+    "message": "동영상이나 오디오 파일을 여세요. 여기서 음악 없이 재생되며, 정리된 오디오를 저장할 수 있습니다."
+  },
+  "fileChoose": {
+    "message": "파일 선택"
+  },
+  "fileDrop": {
+    "message": "또는 여기에 놓기"
+  },
+  "fileSave": {
+    "message": "정리된 오디오 저장 (WAV)"
+  },
+  "fileWorking": {
+    "message": "처리 중: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "다운로드에 저장됨"
+  },
+  "fileCancel": {
+    "message": "취소"
+  },
+  "fileTooLong": {
+    "message": "40분이 넘는 파일은 재생할 수 있지만 저장할 수는 없습니다."
+  },
+  "fileUnreadable": {
+    "message": "브라우저에서 이 파일을 재생할 수 없습니다. MP4, WebM, MP3, M4A 또는 WAV를 사용해 보세요."
+  },
+  "filePlayHint": {
+    "message": "재생을 누르면 음악 없이 들을 수 있습니다."
+  }
+}

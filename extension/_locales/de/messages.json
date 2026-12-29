@@ -1,0 +1,120 @@
+{
+  "name": {
+    "message": "Unscore: Hintergrundmusik entfernen, Stimme behalten"
+  },
+  "description": {
+    "message": "Entfernt Hintergrundmusik auf YouTube und jeder Website, live, und behält die Stimme. Kostenlos, privat, ohne Konto."
+  },
+  "shortcut": {
+    "message": "Unscore in diesem Tab ein- oder ausschalten"
+  },
+  "voice": {
+    "message": "Stimme"
+  },
+  "removed": {
+    "message": "Musik entfernt"
+  },
+  "preview": {
+    "message": "Halten für das Original"
+  },
+  "strength": {
+    "message": "Musik entfernen"
+  },
+  "light": {
+    "message": "Leichter Modus (weniger CPU, entfernt weniger)"
+  },
+  "otherTabs": {
+    "message": "Läuft auch in anderen Tabs"
+  },
+  "cleanFile": {
+    "message": "Datei bereinigen"
+  },
+  "private": {
+    "message": "Alles bleibt auf deinem Gerät"
+  },
+  "untitled": {
+    "message": "Tab ohne Titel"
+  },
+  "always": {
+    "message": "Auf $VALUE$ immer bereinigen",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "stateCleaning": {
+    "message": "Musik wird entfernt"
+  },
+  "stateIdle": {
+    "message": "Bereit. Video starten"
+  },
+  "stateOff": {
+    "message": "Auf dieser Website aus"
+  },
+  "stateNone": {
+    "message": "Diesen Tab bereinigen"
+  },
+  "stateUnsupported": {
+    "message": "Unscore läuft auf dieser Seite nicht"
+  },
+  "hintBlocked": {
+    "message": "Diese Website sperrt ihren Ton. Drücke die Taste, um ihn über den Tab-Ton zu bereinigen."
+  },
+  "hintReload": {
+    "message": "Unscore wurde aktualisiert. Drücke die Taste, um die Seite neu zu laden."
+  },
+  "hintWaiting": {
+    "message": "Klicke irgendwo auf die Seite, um zu starten."
+  },
+  "hintPermission": {
+    "message": "Erlaubt. Öffne Unscore noch einmal, um diesen Tab zu bereinigen."
+  },
+  "hintFailed": {
+    "message": "Das hat nicht geklappt. Lade die Seite neu, starte das Video und versuche es noch einmal."
+  },
+  "playerOn": {
+    "message": "Unscore ist an: Musik entfernt"
+  },
+  "playerOff": {
+    "message": "Unscore ist aus: Originalton"
+  },
+  "fileTitle": {
+    "message": "Musik aus einer Datei entfernen"
+  },
+  "fileIntro": {
+    "message": "Öffne eine Video- oder Audiodatei. Sie läuft hier ohne Musik, und du kannst den bereinigten Ton speichern."
+  },
+  "fileChoose": {
+    "message": "Datei auswählen"
+  },
+  "fileDrop": {
+    "message": "oder hier ablegen"
+  },
+  "fileSave": {
+    "message": "Bereinigten Ton speichern (WAV)"
+  },
+  "fileWorking": {
+    "message": "Wird bereinigt: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileDone": {
+    "message": "In deinen Downloads gespeichert"
+  },
+  "fileCancel": {
+    "message": "Abbrechen"
+  },
+  "fileTooLong": {
+    "message": "Dateien über 40 Minuten können hier abgespielt, aber nicht gespeichert werden."
+  },
+  "fileUnreadable": {
+    "message": "Dein Browser kann diese Datei nicht abspielen. Versuche MP4, WebM, MP3, M4A oder WAV."
+  },
+  "filePlayHint": {
+    "message": "Drücke auf Wiedergabe, um sie ohne Musik zu hören."
+  }
+}
