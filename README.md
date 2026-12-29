@@ -63,7 +63,7 @@ Leave the video playing and switch tabs. The popup lists every other tab being c
 
 Choose **Clean a file** in the popup, or use the [online version](https://ashrafulsh.github.io/unscore/remove-music-from-video/) without installing anything. Open a file, press play to listen, and choose **Save clean audio (WAV)**. The file is never uploaded.
 
-![The file cleaner with an audio file open](store/screenshot-5.png)
+![The file cleaner with a video file open](store/screenshot-5.png)
 
 ## How it works
 

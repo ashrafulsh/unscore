@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const root = new URL('../', import.meta.url).pathname;
@@ -36,20 +35,4 @@ const busy = () => document.querySelector('#voice').value > 0.6 && document.quer
 await popup.waitForTimeout(1500);
 await popup.waitForFunction(busy, null, { timeout: 25000, polling: 50 }).catch(() => console.log('no busy moment', lang));
 await popup.screenshot({ path: `${root}site/assets/popup${lang === 'en' ? '' : `-${lang}`}.png` });
-if (lang === 'en') {
-  const second = await browser.newPage();
-  await second.goto('https://www.youtube.com/watch?v=aqz-KE-bpKQ', { waitUntil: 'domcontentloaded' });
-  await second.waitForTimeout(6000);
-  await popup.setViewportSize({ width: 336, height: 500 });
-  await popup.reload();
-  await popup.locator('#other-list button').first().waitFor({ timeout: 10000 });
-  await popup.waitForTimeout(1500);
-  await popup.screenshot({ path: `${root}store/source-tabs.png` });
-  const cleaner = await browser.newPage();
-  await cleaner.setViewportSize({ width: 760, height: 830 });
-  await cleaner.goto(`chrome-extension://${new URL(worker.url()).host}/cleaner.html`);
-  await cleaner.setInputFiles('#pick', { name: 'interview.wav', mimeType: 'audio/wav', buffer: readFileSync(`${root}tests/media/mix.wav`) });
-  await cleaner.waitForTimeout(800);
-  await cleaner.screenshot({ path: `${root}store/source-file.png` });
-}
 await browser.close();
