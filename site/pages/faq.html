@@ -12,12 +12,12 @@
 <section class="block"><h2>When something is wrong</h2><div class="questions">
 <details><summary>The popup says the site locks its audio. What now?</summary><p>Press the button again. Chrome asks whether Unscore may capture tab sound. After you allow it, open the popup once more to start. Chrome needs that second click.</p></details>
 <details><summary>The popup says to click the page.</summary><p>Browsers don't let a page start new sound before you interact with it. One click anywhere on the page is enough.</p></details>
-<details><summary>The voice sounds thin or watery.</summary><p>That happens when the music is much louder than the speaker. Lower the slider to around 70% to bring back some of the original sound.</p></details>
+<details><summary>The voice sounds thin or watery.</summary><p>That happens when the music is much louder than the speaker, or when the voice is singing. Lower the slider to around 70% to bring back some of the original sound.</p></details>
 <details><summary>The sound stutters.</summary><p>Turn on light mode in the popup. It uses a model several times smaller.</p></details>
 <details><summary>Another audio extension is running too. Is that a problem?</summary><p>It can be. Only one extension can take over a player's sound. Turn off volume boosters and equalisers for that tab and reload it.</p></details>
 </div></section>
 <section class="block"><h2>How it's built</h2><div class="questions">
-<details><summary>Which AI model does it use?</summary><p>FastEnhancer, an open speech enhancement model, compiled to Rust and WebAssembly. It estimates which part of the sound is speech 94 times a second and turns the rest down.</p></details>
+<details><summary>Which AI model does it use?</summary><p>Two open speech enhancement models, FastEnhancer and DPDFNet, compiled to Rust and WebAssembly. Each estimates which part of the sound is speech. Unscore keeps what either of them hears as a voice and turns the rest down.</p></details>
 <details><summary>Whose voice is in the demo?</summary><p>A reader from Google's <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a> speech dataset, shared under CC BY 4.0. We mixed it with music made for this site.</p></details>
 <details><summary>Why does it need permission for YouTube?</summary><p>To place its button in the player and process the sound there. It has no access to other sites until you click it on one or allow a site.</p></details>
 <details><summary>Is there a Firefox or Safari version?</summary><p>Not yet. Unscore runs in Chrome, Edge, Brave, Vivaldi, Opera and other Chromium browsers from version 116. The <a href="{{root}}remove-music-from-video/">file cleaner page</a> also works in current Firefox.</p></details>

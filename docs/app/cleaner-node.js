@@ -1,6 +1,10 @@
 globalThis.UnscoreCleaner ??= (() => {
-  const OVERLOAD = 0.5;
+  const OVERLOAD = 0.7;
+  const FAILING = 0.9;
   const OVERLOAD_REPORTS = 12;
+  const FAILING_WEIGHT = 6;
+  const SIZES = ['d', 's', 't'];
+  const FIRST_RETRY_MS = 60000;
   const home = document.currentScript?.src;
   const url = (path) => globalThis.chrome?.runtime?.getURL?.(path) ?? new URL(path, home).href;
   const modules = {};
@@ -23,7 +27,9 @@ globalThis.UnscoreCleaner ??= (() => {
       this.node = null;
       this.size = null;
       this.overloaded = 0;
-      this.tooSlow = false;
+      this.stepsDown = 0;
+      this.retryAt = Infinity;
+      this.retryMs = FIRST_RETRY_MS;
       this.previewing = false;
       this.settings = { enabled: false, strength: 1, quality: 'auto' };
       this.stats = { input: 0, voice: 0, load: 0 };
@@ -56,7 +62,7 @@ globalThis.UnscoreCleaner ??= (() => {
 
     async rewire() {
       const { enabled, quality } = this.settings;
-      const size = !enabled ? null : quality === 'light' || this.tooSlow ? 't' : 's';
+      const size = !enabled ? null : quality === 'light' ? 't' : SIZES[this.stepsDown];
       if (size === this.size) return;
       let node = null;
       if (size) {
@@ -82,9 +88,17 @@ globalThis.UnscoreCleaner ??= (() => {
 
     onStats(stats) {
       this.stats = stats;
-      this.overloaded = stats.load > OVERLOAD ? this.overloaded + 1 : 0;
-      if (this.overloaded < OVERLOAD_REPORTS || this.tooSlow) return;
-      this.tooSlow = true;
+      const weight = stats.load > FAILING ? FAILING_WEIGHT : 1;
+      this.overloaded = stats.load > OVERLOAD ? this.overloaded + weight : 0;
+      if (this.overloaded >= OVERLOAD_REPORTS && this.size !== SIZES.at(-1)) {
+        this.stepsDown = SIZES.indexOf(this.size) + 1;
+        this.retryAt = Date.now() + this.retryMs;
+        this.retryMs *= 2;
+      } else if (this.stepsDown && Date.now() > this.retryAt) {
+        this.stepsDown--;
+        this.retryAt = this.stepsDown ? Date.now() + this.retryMs : Infinity;
+      } else return;
+      this.overloaded = 0;
       this.apply({});
     }
   };

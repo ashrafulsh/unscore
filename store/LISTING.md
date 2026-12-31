@@ -1,6 +1,6 @@
 # Chrome Web Store: fields to paste
 
-Upload `dist/unscore-1.1.0.zip`. Name and summary come from the package in all 18 languages. Descriptions for every language are in `store/descriptions.json`, built by `tools/build_descriptions.py`.
+Upload `dist/unscore-1.2.0.zip`. Name and summary come from the package in all 18 languages. Descriptions for every language are in `store/descriptions.json`, built by `tools/build_descriptions.py`.
 
 ## Store listing
 

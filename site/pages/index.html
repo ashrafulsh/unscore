@@ -25,15 +25,15 @@
 <figcaption>On YouTube it starts by itself. Click the eraser in the player to bring the music back.</figcaption></figure></div></section>
 
 <section class="block"><h2>Light on your computer</h2><div>
-<p>The engine is written in Rust and compiled to WebAssembly. In our tests it used about 13% of one laptop CPU core and 2.6 MB of memory for the model. When the video is silent it sleeps.</p>
-<p>Slower machine? Light mode uses a smaller model that needs 2 to 4% of a core and removes a little less. Unscore moves to it by itself if your computer can't keep up.</p></div></section>
+<p>The engine is written in Rust and compiled to WebAssembly. It runs two small speech models together, because each one saves parts of a voice that the other drops. In our tests this used about a third of one laptop CPU core. When the video is silent it sleeps.</p>
+<p>Slower machine? Light mode uses one much smaller model that needs 2 to 4% of a core. Unscore moves to a smaller model by itself if your computer can't keep up, and tries the full engine again later.</p></div></section>
 
 <section class="wide"><h2>What we measured</h2>
-<p>We mixed real songs with real speech and compared the result with the clean recording. These are averages over 12 mixes, so your video can do better or worse.</p>
+<p>We mixed real songs with real speech and compared the result with the clean recording. These are averages over 8 mixes and 12 instrumental passages, mostly rock and pop with loud guitars, so your video can do better or worse.</p>
 <div class="scroll"><table><thead><tr><th>What was playing</th><th>Before</th><th>After Unscore</th></tr></thead><tbody>
-<tr><td>Speech, with music at half its power</td><td>Voice 2 times stronger than the rest</td><td>Voice 12 times stronger</td></tr>
-<tr><td>Speech, with music at twice its power</td><td>Voice at half the rest</td><td>Voice 3.4 times stronger</td></tr>
-<tr><td>Music only, nobody speaking</td><td>Full volume</td><td>51 dB quieter on average, 18 dB in the worst mix</td></tr>
+<tr><td>Speech, with music at half its power</td><td>Voice 2 times stronger than the rest</td><td>Voice 9 times stronger</td></tr>
+<tr><td>Speech, with music at twice its power</td><td>Voice at half the rest</td><td>Voice 3.3 times stronger</td></tr>
+<tr><td>Music only, nobody speaking</td><td>Full volume</td><td>29 dB quieter on average, 8 dB in the worst passage</td></tr>
 </tbody></table></div></section>
 
 <section class="block"><h2>What it can't do</h2><div>

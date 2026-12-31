@@ -67,22 +67,24 @@ Choose **Clean a file** in the popup, or use the [online version](https://ashraf
 
 ## How it works
 
-An AudioWorklet takes the sound of the page's player and passes it through a Rust engine compiled to WebAssembly SIMD. The engine levels the input, runs the [FastEnhancer](https://github.com/aask1357/fastenhancer) speech model once on the middle of the stereo image, and applies the resulting mask to both channels. A gate closes the rest when nobody is speaking.
+An AudioWorklet takes the sound of the page's player and passes it through a Rust engine compiled to WebAssembly SIMD. The engine levels the input, runs two speech models on the middle of the stereo image, [FastEnhancer](https://github.com/aask1357/fastenhancer) and [DPDFNet](https://github.com/ceva-ip/DPDFNet), and keeps in both channels whatever either model hears as a voice. The sound runs 60 ms behind the picture. If the computer can't keep up, Unscore moves to FastEnhancer alone and tries both again later.
 
 If a site doesn't let the engine run inside the page, Unscore asks for permission to capture the tab's sound and cleans it in an offscreen document.
 
-| Measured on one laptop | Standard model | Light model |
-|---|---|---|
-| CPU, share of one core | 12 to 14% | 2 to 4% |
-| Engine file | 1.03 MB | 0.22 MB |
+| Measured on one laptop | Both models | FastEnhancer alone | Light model |
+|---|---|---|---|
+| CPU, share of one core | 34 to 39% | 12 to 14% | 2 to 4% |
+| Engine file | 6.5 MB | 1.03 MB | 0.22 MB |
 
-Average over 12 mixes of real songs and speech, standard model:
+Average over 8 mixes of real songs and speech and 12 instrumental passages, mostly rock and pop, both models:
 
 | Input | Before | After |
 |---|---|---|
-| Voice over quieter music | +3 dB | +10.9 dB |
-| Voice under louder music | -3 dB | +5.3 dB |
-| Music only | 0 dB | -51 dB (worst mix -18 dB) |
+| Voice over quieter music | +3 dB | +9.6 dB |
+| Voice under louder music | -3 dB | +5.2 dB |
+| Music only | 0 dB | -29 dB (worst passage -8 dB) |
+
+Parts of the voice that were cut away in the same mixes: 9% over quieter music and 21% under louder music, down from 24% and 55% with FastEnhancer alone.
 
 ## Limits
 
@@ -113,4 +115,4 @@ After the store listing is live, put its address in `store_url` in `site/config.
 
 ## Credits
 
-MIT licence. The speech models are from FastEnhancer (MIT). The compute kernels and the model compiler are from [NoMusic](https://github.com/mohamedsadiqaguenaou/NoMusic) (ISC). Full notices are in [THIRD_PARTY.txt](extension/THIRD_PARTY.txt). The voice in the website demo is from Google's [FLEURS](https://huggingface.co/datasets/google/fleurs) dataset (CC BY 4.0), mixed with music made for this project.
+MIT licence. The speech models are from FastEnhancer (MIT) and DPDFNet (Apache 2.0). The compute kernels and the model compiler are from [NoMusic](https://github.com/mohamedsadiqaguenaou/NoMusic) (ISC). Full notices are in [THIRD_PARTY.txt](extension/THIRD_PARTY.txt). The voice in the website demo is from Google's [FLEURS](https://huggingface.co/datasets/google/fleurs) dataset (CC BY 4.0), mixed with music made for this project.
