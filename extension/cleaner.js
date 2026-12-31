@@ -1,6 +1,6 @@
 const RATE = 48000;
 const MAX_MINUTES = 40;
-const DELAY = 512;
+const DELAY = 2400;
 const CHUNK = 30 * RATE;
 const LEAD = 4 * RATE;
 const FADE = 960;
@@ -106,7 +106,7 @@ function runInPool(count, module, makeTask, onResult, signal) {
 export async function cleanToWav(source, { amount = 1, signal, onProgress }) {
   const encoded = await source.arrayBuffer();
   const audio = await new OfflineAudioContext(2, 1, RATE).decodeAudioData(encoded);
-  const module = await WebAssembly.compile(await (await fetch(asset('engine/s.wasm'))).arrayBuffer());
+  const module = await WebAssembly.compile(await (await fetch(asset('engine/d.wasm'))).arrayBuffer());
   const total = audio.length;
   const count = Math.max(1, Math.ceil(total / CHUNK));
   const parts = new Array(count);

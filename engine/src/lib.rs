@@ -1,8 +1,15 @@
 pub mod kernels;
 
 #[cfg_attr(feature = "model_t", path = "generated/model_t.rs")]
-#[cfg_attr(feature = "model_s", path = "generated/model_s.rs")]
+#[cfg_attr(any(feature = "model_s", feature = "model_d"), path = "generated/model_s.rs")]
 pub mod model;
+
+#[cfg(feature = "model_d")]
+mod duo;
+#[cfg(feature = "model_d")]
+use duo::Duo as Main;
+#[cfg(not(feature = "model_d"))]
+use Engine as Main;
 
 use kernels as k;
 use model::{ARENA_LEN, CACHE_LENS, NCACHE, WEIGHTS};
@@ -11,7 +18,7 @@ const FFT: usize = 1024;
 const BINS: usize = FFT / 2 + 1;
 const HOP: usize = 512;
 const SILENCE_PEAK: f32 = 3e-5;
-const SILENCE_HOPS: u32 = (24000 / HOP) as u32;
+const SILENCE_SAMPLES: usize = 23552;
 const MODEL_LEVEL: f32 = 0.1;
 const LEVEL_LOW: f32 = 0.035;
 const LEVEL_HIGH: f32 = 0.25;
@@ -22,10 +29,99 @@ const WARMUP_HOPS: f32 = 0.25 * 48000.0 / HOP as f32;
 const LEVEL_MEMORY_HOPS: f32 = 1.5 * 48000.0 / HOP as f32;
 const MASK_LIMIT: f32 = 2.0;
 const GATE_OPEN_DB: f32 = -7.0;
-const GATE_SHUT_DB: f32 = -13.0;
+const GATE_RANGE_DB: f32 = 6.0;
 const GATE_DEPTH_DB: f32 = 20.0;
 const GATE_AVERAGE: f32 = 0.12;
 const GATE_RELEASE: f32 = 0.15;
+
+struct Leveler {
+    loudness: f32,
+    loud_hops: f32,
+    gain: f32,
+    regaining: bool,
+}
+
+impl Leveler {
+    fn new() -> Self {
+        Leveler { loudness: 0.0, loud_hops: 0.0, gain: 1.0, regaining: false }
+    }
+
+    fn next(&mut self, power: f32) -> f32 {
+        if power > 16.0 * self.loudness {
+            self.loudness = 0.25 * power;
+        } else if power > 0.01 * self.loudness {
+            self.loud_hops = (self.loud_hops + 1.0).min(LEVEL_MEMORY_HOPS);
+            self.loudness += (power - self.loudness) / self.loud_hops;
+        } else {
+            self.loudness *= 1.0 - 1.0 / LEVEL_MEMORY_HOPS;
+        }
+        let target = (MODEL_LEVEL / self.loudness.sqrt().max(1e-9)).min(GAIN_LIMIT);
+        if self.loud_hops < WARMUP_HOPS {
+            self.gain = target;
+            return target;
+        }
+        let seen = MODEL_LEVEL * self.gain / target;
+        self.regaining = !(LEVEL_LOW..=LEVEL_HIGH).contains(&seen)
+            || self.regaining && !(0.8 * MODEL_LEVEL..=1.25 * MODEL_LEVEL).contains(&seen);
+        if self.regaining {
+            self.gain = target.clamp(self.gain * GAIN_FALL, self.gain * GAIN_RISE);
+        }
+        self.gain
+    }
+}
+
+struct Gate {
+    open_db: f32,
+    heard: f32,
+    kept: f32,
+    opening: f32,
+}
+
+impl Gate {
+    fn new(open_db: f32) -> Self {
+        Gate { open_db, heard: 0.0, kept: 0.0, opening: 1.0 }
+    }
+
+    fn next(&mut self, heard: f32, kept: f32) -> f32 {
+        self.heard += GATE_AVERAGE * (heard - self.heard);
+        self.kept += GATE_AVERAGE * (kept - self.kept);
+        let ratio_db = 10.0 * (kept / heard).max(self.kept / self.heard).log10();
+        let closed = ((self.open_db - ratio_db) / GATE_RANGE_DB).clamp(0.0, 1.0);
+        let target = 10f32.powf(-closed * GATE_DEPTH_DB / 20.0);
+        self.opening = if target > self.opening { target } else { self.opening + GATE_RELEASE * (target - self.opening) };
+        self.opening
+    }
+}
+
+fn mid_power(input: &[Vec<f32>; 2]) -> f32 {
+    let energy: f32 = input[0].iter().zip(&input[1]).map(|(l, r)| 0.25 * (l + r) * (l + r)).sum();
+    energy / input[0].len() as f32
+}
+
+fn drop_bad_samples(input: &mut [Vec<f32>; 2]) {
+    for v in input.iter_mut().flatten() {
+        if !v.is_finite() {
+            *v = 0.0;
+        }
+    }
+}
+
+fn rms(channels: &[Vec<f32>; 2]) -> f32 {
+    let energy: f32 = channels.iter().flatten().map(|v| v * v).sum();
+    (energy / (2 * channels[0].len()) as f32).sqrt()
+}
+
+struct Silence {
+    quiet: usize,
+}
+
+impl Silence {
+    fn next(&mut self, input: &[Vec<f32>; 2]) -> bool {
+        let peak = input.iter().flatten().fold(0.0f32, |m, v| m.max(v.abs()));
+        self.quiet = if peak < SILENCE_PEAK { self.quiet.saturating_add(input[0].len()) } else { 0 };
+        self.quiet > SILENCE_SAMPLES
+    }
+}
 
 struct Engine {
     arena: Vec<f32>,
@@ -44,17 +140,15 @@ struct Engine {
     mid: Vec<f32>,
     voice: Vec<f32>,
     levels: [f32; 2],
-    quiet_hops: u32,
-    loudness: f32,
-    loud_hops: f32,
-    gain: f32,
-    regaining: bool,
-    heard: f32,
-    kept: f32,
-    gate: f32,
+    silence: Silence,
+    leveler: Leveler,
+    gate: Option<Gate>,
 }
 
 impl Engine {
+    const HOP: usize = HOP;
+    const DELAY: usize = FFT - HOP;
+
     fn new() -> Self {
         let tau = core::f64::consts::TAU;
         let hann: Vec<f64> = (0..FFT)
@@ -91,14 +185,9 @@ impl Engine {
             mid: vec![0.0; 2 * BINS],
             voice: vec![0.0; 2 * BINS],
             levels: [0.0; 2],
-            quiet_hops: 0,
-            loudness: 0.0,
-            loud_hops: 0.0,
-            gain: 1.0,
-            regaining: false,
-            heard: 0.0,
-            kept: 0.0,
-            gate: 1.0,
+            silence: Silence { quiet: 0 },
+            leveler: Leveler::new(),
+            gate: Some(Gate::new(GATE_OPEN_DB)),
         }
     }
 
@@ -118,69 +207,24 @@ impl Engine {
         core::mem::swap(&mut self.state, &mut self.next_state);
     }
 
-    fn is_idle(&mut self) -> bool {
-        let peak = self.input.iter().flatten().fold(0.0f32, |m, v| m.max(v.abs()));
-        self.quiet_hops = if peak < SILENCE_PEAK { self.quiet_hops.saturating_add(1) } else { 0 };
-        self.quiet_hops > SILENCE_HOPS
-    }
-
     fn reset(&mut self) {
         for buffer in self.state.iter_mut().chain(&mut self.output).chain(&mut self.overlap).chain(&mut self.history) {
             buffer.fill(0.0);
         }
         self.levels = [0.0; 2];
-        self.loudness = 0.0;
-        self.loud_hops = 0.0;
-        self.regaining = false;
-        self.heard = 0.0;
-        self.kept = 0.0;
-        self.gate = 1.0;
-    }
-
-    fn model_gain(&mut self) -> f32 {
-        let energy: f32 = self.input[0].iter().zip(&self.input[1]).map(|(l, r)| 0.25 * (l + r) * (l + r)).sum();
-        let power = energy / HOP as f32;
-        if power > 16.0 * self.loudness {
-            self.loudness = 0.25 * power;
-        } else if power > 0.01 * self.loudness {
-            self.loud_hops = (self.loud_hops + 1.0).min(LEVEL_MEMORY_HOPS);
-            self.loudness += (power - self.loudness) / self.loud_hops;
-        } else {
-            self.loudness *= 1.0 - 1.0 / LEVEL_MEMORY_HOPS;
-        }
-        let target = (MODEL_LEVEL / self.loudness.sqrt().max(1e-9)).min(GAIN_LIMIT);
-        if self.loud_hops < WARMUP_HOPS {
-            self.gain = target;
-            return target;
-        }
-        let seen = MODEL_LEVEL * self.gain / target;
-        self.regaining = !(LEVEL_LOW..=LEVEL_HIGH).contains(&seen)
-            || self.regaining && !(0.8 * MODEL_LEVEL..=1.25 * MODEL_LEVEL).contains(&seen);
-        if self.regaining {
-            self.gain = target.clamp(self.gain * GAIN_FALL, self.gain * GAIN_RISE);
-        }
-        self.gain
+        self.leveler = Leveler { gain: self.leveler.gain, ..Leveler::new() };
+        self.gate = self.gate.take().map(|_| Gate::new(GATE_OPEN_DB));
     }
 
     fn voice_gate(&mut self) -> f32 {
         let energy = |spectrum: &[f32]| spectrum.iter().map(|v| v * v).sum::<f32>() + 1e-9;
         let (heard, kept) = (energy(&self.mid), energy(&self.voice));
-        self.heard += GATE_AVERAGE * (heard - self.heard);
-        self.kept += GATE_AVERAGE * (kept - self.kept);
-        let ratio_db = 10.0 * (kept / heard).max(self.kept / self.heard).log10();
-        let closed = ((GATE_OPEN_DB - ratio_db) / (GATE_OPEN_DB - GATE_SHUT_DB)).clamp(0.0, 1.0);
-        let target = 10f32.powf(-closed * GATE_DEPTH_DB / 20.0);
-        self.gate = if target > self.gate { target } else { self.gate + GATE_RELEASE * (target - self.gate) };
-        self.gate
+        self.gate.as_mut().map_or(1.0, |gate| gate.next(heard, kept))
     }
 
     fn process(&mut self, strength: f32) -> bool {
-        for v in self.input.iter_mut().flatten() {
-            if !v.is_finite() {
-                *v = 0.0;
-            }
-        }
-        if self.is_idle() {
+        drop_bad_samples(&mut self.input);
+        if self.silence.next(&self.input) {
             self.reset();
             return false;
         }
@@ -193,7 +237,7 @@ impl Engine {
             }
         }
         self.transform(false);
-        let half_gain = 0.5 * self.model_gain();
+        let half_gain = 0.5 * self.leveler.next(mid_power(&self.input));
 
         let z = &self.freq;
         for b in 0..BINS {
@@ -232,7 +276,6 @@ impl Engine {
         }
         self.transform(true);
 
-        let mut energy = [0.0f32; 2];
         for c in 0..2 {
             for i in 0..FFT {
                 self.overlap[c][i] += self.time[2 * i + c] * self.synthesis[i];
@@ -240,10 +283,8 @@ impl Engine {
             self.output[c].copy_from_slice(&self.overlap[c][..HOP]);
             self.overlap[c].copy_within(HOP.., 0);
             self.overlap[c][FFT - HOP..].fill(0.0);
-            energy[0] += self.input[c].iter().map(|v| v * v).sum::<f32>();
-            energy[1] += self.output[c].iter().map(|v| v * v).sum::<f32>();
         }
-        self.levels = energy.map(|e| (e / (2 * HOP) as f32).sqrt());
+        self.levels = [rms(&self.input), rms(&self.output)];
         true
     }
 
@@ -259,16 +300,21 @@ impl Engine {
     }
 }
 
-static mut ENGINE: Option<Engine> = None;
+static mut ENGINE: Option<Main> = None;
 
 #[allow(static_mut_refs)]
-fn engine() -> &'static mut Engine {
-    unsafe { ENGINE.get_or_insert_with(Engine::new) }
+fn engine() -> &'static mut Main {
+    unsafe { ENGINE.get_or_insert_with(Main::new) }
 }
 
 #[no_mangle]
 pub extern "C" fn hop() -> usize {
-    HOP
+    Main::HOP
+}
+
+#[no_mangle]
+pub extern "C" fn delay() -> usize {
+    Main::DELAY
 }
 
 #[no_mangle]

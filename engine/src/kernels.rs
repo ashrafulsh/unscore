@@ -227,6 +227,7 @@ pub fn pow4(x: F4, e: f32) -> F4 {
 // -------------------------------------------------------------------------------------------------
 
 pub trait Act {
+    const LINEAR: bool = false;
     fn v(x: F4) -> F4;
     #[inline(always)]
     fn s(x: f32) -> f32 { Self::v(F4::splat(x)).lane0() }
@@ -237,8 +238,15 @@ pub struct Sigmoid;
 pub struct Silu;
 pub struct Tanh;
 pub struct Exp;
+pub struct Relu;
+
+impl Act for Relu {
+    #[inline(always)]
+    fn v(x: F4) -> F4 { x.max(F4::splat(0.0)) }
+}
 
 impl Act for Ident {
+    const LINEAR: bool = true;
     #[inline(always)]
     fn v(x: F4) -> F4 { x }
     #[inline(always)]
@@ -675,8 +683,33 @@ unsafe fn row_block<A: Act, const MR: usize>(n: usize, k: usize, a: *const f32, 
     }
 }
 
+unsafe fn row_times_matrix(n: usize, k: usize, a: *const f32, sak: isize, b: *const f32, ldb: usize, c: *mut f32,
+                           bias: *const f32) {
+    if bias.is_null() { fill(c, n, 0.0) } else { ptr::copy_nonoverlapping(bias, c, n) }
+    let mut p = 0;
+    while p < k {
+        let count = (k - p).min(4);
+        let scale = |i: usize| F4::splat(if i < count { *a.offset((p + i) as isize * sak) } else { 0.0 });
+        let row = |i: usize| b.add((p + if i < count { i } else { 0 }) * ldb);
+        let (s0, s1, s2, s3) = (scale(0), scale(1), scale(2), scale(3));
+        let (b0, b1, b2, b3) = (row(0), row(1), row(2), row(3));
+        for j in (0..n).step_by(4) {
+            F4::load(c.add(j))
+                .madd(s0, F4::load(b0.add(j)))
+                .madd(s1, F4::load(b1.add(j)))
+                .madd(s2, F4::load(b2.add(j)))
+                .madd(s3, F4::load(b3.add(j)))
+                .store(c.add(j));
+        }
+        p += count;
+    }
+}
+
 pub unsafe fn sgemm_ex<A: Act>(m: usize, n: usize, k: usize, a: *const f32, sam: isize, sak: isize,
                                b: *const f32, ldb: usize, c: *mut f32, ldc: usize, epi: Epi) {
+    if m == 1 && n >= 64 && n % 4 == 0 && A::LINEAR && epi.alpha == 1.0 && !epi.acc && epi.brow.is_null() {
+        return row_times_matrix(n, k, a, sak, b, ldb, c, epi.bcol);
+    }
     let mut i = 0;
     while i + 4 <= m {
         row_block::<A, 4>(n, k, a.offset(i as isize * sam), sam, sak, b, ldb, c.add(i * ldc), ldc, &epi, i);
@@ -712,6 +745,42 @@ pub unsafe fn matmul_batched(out: *mut f32, a: *const f32, as_: &[isize], sam: i
     });
 }
 
+pub unsafe fn gru(out: *mut f32, stride: usize, last: *mut f32, x: *const f32, steps: usize, inputs: usize,
+                  hidden: usize, wx: *const f32, wh: *const f32, bx: *const f32, bh: *const f32, h0: *const f32,
+                  reverse: bool, tmp: *mut f32) {
+    let width = 3 * hidden;
+    sgemm_ex::<Ident>(steps, width, inputs, x, inputs as isize, 1, wx, width, tmp, width, Epi::cols(bx));
+    let from_state = tmp.add(steps * width);
+    let mut h = h0;
+    for s in 0..steps {
+        let t = if reverse { steps - 1 - s } else { s };
+        sgemm_ex::<Ident>(1, width, hidden, h, hidden as isize, 1, wh, width, from_state, width, Epi::NONE);
+        let (row, y) = (tmp.add(t * width), out.add(t * stride));
+        for i in (0..hidden).step_by(4) {
+            let gate = |g: usize| F4::load(row.add(g * hidden + i)).add(F4::load(from_state.add(g * hidden + i)));
+            let (z, r) = (Sigmoid::v(gate(0)), Sigmoid::v(gate(1)));
+            let recalled = F4::load(from_state.add(2 * hidden + i)).add(F4::load(bh.add(i)));
+            let new = Tanh::v(F4::load(row.add(2 * hidden + i)).madd(r, recalled));
+            new.madd(z, F4::load(h.add(i)).sub(new)).store(y.add(i));
+        }
+        h = y;
+    }
+    ptr::copy_nonoverlapping(h, last, hidden);
+}
+
+pub unsafe fn layer_norm(out: *mut f32, x: *const f32, rows_: usize, n: usize, scale: *const f32, bias: *const f32,
+                         eps: f32) {
+    for r in 0..rows_ {
+        let (from, to) = (x.add(r * n), out.add(r * n));
+        let mean = (0..n).map(|i| *from.add(i)).sum::<f32>() / n as f32;
+        let variance = (0..n).map(|i| (*from.add(i) - mean) * (*from.add(i) - mean)).sum::<f32>() / n as f32;
+        let k = 1.0 / (variance + eps).sqrt();
+        for i in 0..n {
+            *to.add(i) = (*from.add(i) - mean) * k * *scale.add(i) + *bias.add(i);
+        }
+    }
+}
+
 /// C[r, :] = bias[r]
 pub unsafe fn bias_rows(c: *mut f32, bias: *const f32, rows_: usize, cols: usize) {
     for r in 0..rows_ {
@@ -744,6 +813,41 @@ pub unsafe fn im2col_1d(col: *mut f32, x: *const f32, cin: usize, xs: isize, l: 
                     *row.add(t) = if pos >= 0 && (pos as usize) < l { *xr.offset(pos) } else { 0.0 };
                 }
             }
+        }
+    }
+}
+
+pub unsafe fn depthwise_1d(out: *mut f32, x: *const f32, channels: usize, xs: isize, l: usize, w: *const f32,
+                           k: usize, s: usize, pl: usize, lout: usize, bias: *const f32) {
+    for c in 0..channels {
+        let (from, to, taps) = (x.offset(c as isize * xs), out.add(c * lout), w.add(c * k));
+        let base = if bias.is_null() { 0.0 } else { *bias.add(c) };
+        let one = |t: usize| {
+            let start = (t * s) as isize - pl as isize;
+            (0..k).fold(base, |sum, i| {
+                let at = start + i as isize;
+                if at >= 0 && at < l as isize { sum + *taps.add(i) * *from.offset(at) } else { sum }
+            })
+        };
+        let first = pl.div_ceil(s).min(lout);
+        let mut t = 0;
+        while t < first {
+            *to.add(t) = one(t);
+            t += 1;
+        }
+        if s == 1 {
+            while t + 4 + k - 1 - pl <= l && t + 4 <= lout {
+                let mut sum = F4::splat(base);
+                for i in 0..k {
+                    sum = sum.madd(F4::splat(*taps.add(i)), F4::load(from.add(t + i - pl)));
+                }
+                sum.store(to.add(t));
+                t += 4;
+            }
+        }
+        while t < lout {
+            *to.add(t) = one(t);
+            t += 1;
         }
     }
 }

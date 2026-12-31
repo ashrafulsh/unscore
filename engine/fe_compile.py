@@ -949,7 +949,7 @@ class Compiler:
         return self.act(self.rt(v[0]), 'Silu')
 
     def op_Relu(self, n, v, a):
-        return self.map1(self.rt(v[0]), 'x.max(0.0)')
+        return self.act(self.rt(v[0]), 'Relu')
 
     def op_Neg(self, n, v, a):
         return self.map1(self.rt(v[0]), '-x')
@@ -1089,6 +1089,38 @@ class Compiler:
                       alpha=alpha, acc=True)
         return out
 
+    def op_GRU(self, n, v, a):
+        if a.get('direction') != 'bidirectional' or not a.get('linear_before_reset') or v[4] is not None:
+            raise SystemExit('only bidirectional linear_before_reset GRU is supported')
+        x = self.contig(self.rt(v[0]))
+        W, R, B = (np.asarray(t, np.float32) for t in v[1:4])
+        h0 = self.contig(self.rt(v[5]))
+        L, N, I = x.shape
+        assert N == 1
+        H = R.shape[2]
+        out = self.new([L, 2, N, H], 'gru')
+        last = self.new([2, N, H], 'gru_last')
+        tmp = self.new([L + 1, 3 * H], 'gru_tmp')
+        for d in range(2):
+            wx, wh = self.wview(W[d].T), self.wview(R[d].T)
+            bx = self.wview(np.concatenate([B[d, :2 * H] + B[d, 3 * H:5 * H], B[d, 2 * H:3 * H]]))
+            bh = self.wview(B[d, 5 * H:])
+            o, l, h = View(out.buf, d * H, [H]), View(last.buf, d * H, [H]), View(h0.buf, h0.off + d * H, [H])
+            self.emit((lambda d=d, wx=wx, wh=wh, bx=bx, bh=bh, o=o, l=l, h=h:
+                       f'k::gru({o.P()}, {2 * H}, {l.P()}, {x.P()}, {L}, {I}, {H}, {wx.P()}, {wh.P()}, {bx.P()}, '
+                       f'{bh.P()}, {h.P()}, {"true" if d else "false"}, {tmp.P()});'), [x, h0, tmp], [out, last, tmp])
+        return [out, last]
+
+    def op_LayerNormalization(self, n, v, a):
+        x = self.contig(self.rt(v[0]))
+        assert a.get('axis', -1) in (-1, x.ndim - 1)
+        scale, bias = self.rt(v[1]), self.rt(v[2])
+        out = self.new(x.shape, 'layer_norm')
+        N = x.shape[-1]
+        self.emit(lambda: f'k::layer_norm({out.P()}, {x.P()}, {x.numel() // N}, {N}, {scale.P()}, {bias.P()}, '
+                          f'{lit(a.get("epsilon", 1e-5))});', [x], [out])
+        return out
+
     def op_MatMul(self, n, v, a):
         A, B = self.rt(v[0]), self.rt(v[1])
         sq_a = sq_b = False
@@ -1149,6 +1181,11 @@ class Compiler:
         out = self.new([Nb, Cout, Lout], 'conv')
         act = 'Silu' if a.get('fe_act') == 'silu' else 'Ident'
         Bv = self.wview(bias) if bias is not None else None
+        if Cg == Cog == 1 and Nb == 1 and d == 1 and act == 'Ident':
+            Wv = self.wview(W.reshape(Cout, K))
+            self.emit(lambda: f'k::depthwise_1d({out.P()}, {x.P()}, {Cout}, {x.strides[1]}, {L}, {Wv.P()}, {K}, {s}, '
+                              f'{pl}, {Lout}, {Bv.P() if Bv is not None else "core::ptr::null()"});', [x], [out])
+            return out
         if self.winograd and K == 3 and s == 1 and d == 1 and pl == 1 and pr == 1 and L % 8 == 0 and Lout == L:
             self._conv_wino23(x, W, Bv, out, Nb, g, Cg, Cog, L, act)
             return out
@@ -1289,6 +1326,7 @@ def main():
     ap.add_argument('--out', required=True, help='output path without extension (.rs and .bin are written)')
     ap.add_argument('--name', default=None)
     ap.add_argument('--no-winograd', action='store_true', help='lower K=3 convs via im2col + GEMM instead')
+    ap.add_argument('--half', action='store_true', help='store the weights as 16-bit floats')
     args = ap.parse_args()
 
     model = prepare(onnx.load(args.onnx))
@@ -1301,7 +1339,8 @@ def main():
     with open(args.out + '.rs', 'w', encoding='utf-8', newline='\n') as f:
         f.write(c.render(name, bin_name))
     with open(args.out + '.bin', 'wb') as f:
-        f.write(c.weights_blob())
+        blob = c.weights_blob()
+        f.write(np.frombuffer(blob, '<f4').astype('<f2').tobytes() if args.half else blob)
     print(f'{name}: {len(model.graph.node)} nodes -> {len(c.steps)} kernel calls, weights {c.wlen * 4} B, '
           f'arena {c.arena_len * 4} B (unplanned {c.naive_arena * 4} B), caches {c.cache_shapes}')
 

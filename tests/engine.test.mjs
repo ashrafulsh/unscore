@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 
 const path = (name) => new URL(name, import.meta.url);
 const floats = (name) => new Float32Array(new Uint8Array(readFileSync(path(name))).buffer);
@@ -17,6 +18,7 @@ async function load(size) {
   return {
     hop,
     level: e.level,
+    delay: e.delay(),
     reset: e.reset,
     run(left, right, strength = 1) {
       const out = [new Float32Array(left.length), new Float32Array(left.length)];
@@ -35,8 +37,8 @@ async function load(size) {
 
 const input = floats('fixtures/input.f32');
 
-for (const size of ['t', 's']) {
-  test(`${size}: mono output matches ONNX Runtime`, async () => {
+for (const size of ['t', 's', 'd']) {
+  if (size !== 'd') test(`${size}: mono output matches ONNX Runtime`, async () => {
     const { out } = (await load(size)).run(input, input);
     const expected = floats(`fixtures/expected_${size}.f32`);
     const error = expected.map((v, i) => v - out[0][i]);
@@ -63,8 +65,8 @@ for (const size of ['t', 's']) {
     const engine = await load(size);
     const right = input.map((v, i) => 0.3 * v + 0.05 * Math.sin(i / 9));
     const { out } = engine.run(input, right, 0);
-    const delay = 1024 - engine.hop;
-    for (let i = 2048; i < 20000; i++) {
+    const delay = engine.delay;
+    for (let i = 4096; i < 20000; i++) {
       assert.ok(Math.abs(out[0][i] - input[i - delay]) < 1e-4);
       assert.ok(Math.abs(out[1][i] - right[i - delay]) < 1e-4);
     }
@@ -85,3 +87,59 @@ for (const size of ['t', 's']) {
     assert.ok(engine.level(0) > 0);
   });
 }
+
+function pcm(name) {
+  const bytes = readFileSync(path(`media/${name}.wav`));
+  const channels = bytes.readUInt16LE(22);
+  const samples = new Int16Array(new Uint8Array(bytes.subarray(44)).buffer);
+  return Array.from({ length: 2 }, (_, c) =>
+    Float32Array.from({ length: samples.length / channels }, (_, i) => samples[i * channels + (c % channels)] / 32768));
+}
+
+async function voiceLost(size) {
+  const [voice] = pcm('voice');
+  const engine = await load(size);
+  const mix = pcm('music').map((music) => voice.map((v, i) => 0.5 * v + (music[i] ?? 0)));
+  const { out } = engine.run(...mix);
+  const frame = 1024;
+  const energies = (x, from) => Array.from({ length: Math.floor((voice.length - engine.delay) / frame) }, (_, f) =>
+    x.subarray(from + f * frame, from + (f + 1) * frame).reduce((sum, v) => sum + v * v, 0));
+  const [said, heard] = [energies(voice.map((v) => 0.5 * v), 0), energies(out[0], engine.delay)];
+  const loudest = Math.max(...said);
+  const spoken = said.map((e, f) => [e, heard[f]]).filter(([e]) => e > loudest / 300);
+  return spoken.filter(([e, h]) => h < e / 10).length / spoken.length;
+}
+
+test('two models together lose far less of a voice under louder music', async () => {
+  const [one, both] = [await voiceLost('s'), await voiceLost('d')];
+  console.log({ one, both });
+  assert.ok(both < 0.6 * one, `lost ${one.toFixed(2)} alone, ${both.toFixed(2)} together`);
+});
+
+test('a slow computer steps down to a smaller model and tries again later', () => {
+  let now = 0;
+  const world = { document: {}, GainNode: class { connect() {} }, Date: { now: () => now } };
+  world.globalThis = world;
+  runInNewContext(readFileSync(path('../extension/cleaner-node.js'), 'utf8'), world);
+  const cleaner = new world.UnscoreCleaner({});
+  const sizes = ['d', 's', 't'];
+  cleaner.size = 'd';
+  cleaner.apply = () => (cleaner.size = sizes[cleaner.stepsDown]);
+  const report = (load, times) => {
+    for (let i = 0; i < times; i++) cleaner.onStats({ load });
+    return cleaner.size;
+  };
+  assert.equal(report(0.6, 40), 'd');
+  assert.equal(report(1, 1), 'd');
+  assert.equal(report(1, 1), 's');
+  assert.equal(report(0.8, 11), 's');
+  assert.equal(report(0.8, 1), 't');
+  assert.equal(report(1, 40), 't');
+  now = 119000;
+  assert.equal(report(0.1, 40), 't');
+  now = 121000;
+  assert.equal(report(0.1, 1), 's');
+  assert.equal(report(0.1, 40), 's');
+  now = 400000;
+  assert.equal(report(0.1, 1), 'd');
+});
